@@ -9,8 +9,8 @@
 <meta name="google-site-verification" content="58odTeUAJGOCEidwM9C20XV4cEPy0Ga3XltlcwQrgjk" />
 
 <title>Aethelinc Systems | AI Automation, Digital Growth &amp; Revenue Systems Studio</title>
-<meta name="description" content="Aethelinc Systems engineers connected revenue systems — digital marketing funnels, paid media attribution (GA4 &amp; Meta CAPI), CRM/RevOps pipelines, and a dedicated n8n workflow engine. MSME-registered studio in Ludhiana, Punjab, serving global clients." />
-<meta name="keywords" content="AI automation studio, dedicated workflow engine, digital marketing funnels, paid media attribution, Meta CAPI, GA4 Consent Mode v2, CRM RevOps, WhatsApp Business automation, Voice AI agents, RAG knowledge bots, Ludhiana, Punjab, India" />
+<meta name="description" content="Aethelinc Systems engineers connected revenue systems — digital marketing funnels, paid media attribution (GA4 &amp; Meta CAPI), CRM/RevOps pipelines, and a Dedicated Workflow Engine. MSME-registered studio in Ludhiana, Punjab, serving global clients." />
+<meta name="keywords" content="AI automation studio, dedicated workflow engine, digital marketing funnels, paid media attribution, Meta CAPI, GA4 Consent Mode v2, CRM RevOps, Multi-LLM Engine, WhatsApp Business automation, Voice AI agents, RAG knowledge bots, Ludhiana, Punjab, India" />
 
 <link rel="canonical" href="https://aethelinc-systems.vercel.app/" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e0e1a'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%237c6af7'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%2325D366'/%3E%3C/svg%3E" />
@@ -132,7 +132,7 @@
               { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Social Media & Website Lead Sync" } },
               { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Inventory, Order & Payment Alerts (Razorpay & GST-Ready Invoices)" } },
               { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Conversational AI Flows & Voice AI (Hindi, Punjabi & English)" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "RAG Knowledge Bots & Prompt Engineering" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "RAG Knowledge Bots & Multi-LLM Engine" } },
               { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom REST APIs, Webhooks & MCP-Connected AI Hubs" } },
               { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Human-in-the-Loop AI Governance & Audit Logging" } }
             ]
@@ -357,8 +357,8 @@
     box-shadow:var(--glow), 0 36px 80px -28px rgba(0,0,0,0.78), inset 0 1px 0 rgba(255,255,255,0.06);
     overflow:hidden;
   }
-  .hero-graph-card{max-width:480px;width:100%;margin-left:auto;padding:16px 18px;border-radius:18px;}
-  .feature-visual-card{padding:16px 18px;max-width:470px;width:100%;margin:0 auto;border-radius:18px;}
+  .hero-graph-card{width:100%;padding:16px;border-radius:18px;}
+  .feature-visual-card{padding:16px;width:100%;border-radius:18px;}
   .gf-bar{display:flex;align-items:center;justify-content:space-between;padding:0 4px 10px;border-bottom:1px solid rgba(255,255,255,0.06);margin-bottom:10px;gap:10px;}
   .gf-dots{display:flex;gap:6px;align-items:center;}
   .gf-dots span{width:7px;height:7px;border-radius:50%;background:#334155;}
@@ -396,29 +396,29 @@
   .split-title{font-family:var(--font-display);font-size:clamp(23px,2.6vw,32px);font-weight:700;letter-spacing:-0.025em;line-height:1.18;margin-bottom:12px;color:#fff;}
   .split-desc{font-size:15px;color:var(--text-dim);line-height:1.65;margin-bottom:16px;font-weight:400;}
   .split-bullets{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:18px;}
-  .split-bullets li{display:flex;align-items:flex-start;gap:10px;font-size:13.8px;color:#e2e8f0;line-height:1.48;font-weight:400;}
-  .split-bullets li::before{content:'✓';color:var(--emerald);font-weight:700;flex-shrink:0;width:18px;height:18px;border-radius:50%;background:rgba(61,220,155,0.12);border:1px solid rgba(61,220,155,0.35);display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;margin-top:2px;}
-  .split-bullets code,.legal-body code{font-family:var(--font-body);font-weight:600;font-size:0.92em;background:rgba(255,255,255,0.06);padding:1px 6px;border-radius:5px;color:#e2e8f0;}
+  .split-bullets li{position:relative;padding-left:28px;display:block;font-size:13.8px;color:#e2e8f0;line-height:1.5;font-weight:400;}
+  .split-bullets li::before{content:'✓';position:absolute;left:0;top:2px;color:var(--emerald);font-weight:700;width:18px;height:18px;border-radius:50%;background:rgba(61,220,155,0.12);border:1px solid rgba(61,220,155,0.35);display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;}
+  .split-bullets code,.legal-body code{display:inline;font-family:var(--font-body);font-weight:600;font-size:0.92em;background:rgba(255,255,255,0.06);padding:1px 5px;border-radius:4px;color:#e2e8f0;}
   .split-link{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-display);font-size:13.5px;font-weight:700;color:var(--violet-hi);text-decoration:none;transition:gap .2s,color .2s;}
   .split-link:hover{gap:10px;color:var(--cyan);}
 
   /* Compact Feature Visual Inner Components */
-  .fv-status-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;}
-  .fv-status-box{background:#121223;border:1px solid #2b2b4a;border-radius:10px;padding:10px 11px;}
+  .fv-status-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px;}
+  .fv-status-box{background:#121223;border:1px solid #2b2b4a;border-radius:10px;padding:10px 8px;overflow:hidden;min-width:0;}
   .fv-status-box.cyan{border-color:rgba(45,212,238,0.45);}
   .fv-status-box.violet{border-color:rgba(162,148,255,0.45);}
   .fv-status-box.emerald{border-color:rgba(61,220,155,0.45);}
   .fv-status-box.amber{border-color:rgba(245,185,66,0.45);}
-  .fv-sb-kicker{font-family:var(--font-display);font-size:9.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:3px;color:var(--cyan);}
+  .fv-sb-kicker{font-family:var(--font-display);font-size:9px;font-weight:700;letter-spacing:0.03em;text-transform:uppercase;margin-bottom:3px;color:var(--cyan);line-height:1.25;white-space:nowrap;}
   .fv-status-box.violet .fv-sb-kicker{color:var(--violet-hi);}
   .fv-status-box.emerald .fv-sb-kicker{color:var(--emerald);}
   .fv-status-box.amber .fv-sb-kicker{color:var(--amber);}
-  .fv-sb-title{font-family:var(--font-display);font-size:13px;font-weight:700;color:#fff;line-height:1.22;margin-bottom:2px;}
-  .fv-sb-sub{font-size:10.5px;color:#94a3b8;line-height:1.3;}
-  .fv-pipe-box{background:#0b0b17;border:1px solid #252542;border-radius:10px;padding:10px 11px;}
-  .fv-pipe-label{font-family:var(--font-display);font-size:9.5px;font-weight:700;letter-spacing:0.08em;color:#94a3b8;text-transform:uppercase;margin-bottom:7px;}
-  .fv-pipe-pills{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;}
-  .fv-pill{padding:6px 10px;border-radius:7px;font-size:10.5px;font-weight:600;text-align:center;color:#e2e8f0;background:#17172d;border:1px solid #36325c;line-height:1.25;}
+  .fv-sb-title{font-family:var(--font-display);font-size:12.5px;font-weight:700;color:#fff;line-height:1.25;margin-bottom:2px;}
+  .fv-sb-sub{font-size:10.5px;color:#94a3b8;line-height:1.35;}
+  .fv-pipe-box{background:#0b0b17;border:1px solid #252542;border-radius:10px;padding:10px 10px;}
+  .fv-pipe-label{font-family:var(--font-display);font-size:9px;font-weight:700;letter-spacing:0.06em;color:#94a3b8;text-transform:uppercase;margin-bottom:7px;}
+  .fv-pipe-pills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;}
+  .fv-pill{padding:6px 4px;border-radius:7px;font-size:10px;font-weight:600;text-align:center;color:#e2e8f0;background:#17172d;border:1px solid #36325c;line-height:1.2;}
   .fv-pill.c{background:#112636;border-color:rgba(45,212,238,0.55);color:#cffafe;}
   .fv-pill.e{background:#11251d;border-color:rgba(61,220,155,0.55);color:#d1fae5;}
   .fv-pill.a{background:#281e0e;border-color:rgba(245,185,66,0.55);color:#fef3c7;}
@@ -476,42 +476,42 @@
   .bp-outcome strong{display:block;font-family:var(--font-body);font-size:11px;font-weight:600;color:var(--emerald);letter-spacing:0.03em;text-transform:uppercase;margin-bottom:3px;}
   .bp-outcome p{font-size:12.8px;color:#d6efe5;line-height:1.5;}
 
-  /* ══════════════ COMPACT MODALS (540px, 22px 24px) ══════════════ */
+  /* ══════════════ COMPACT MODALS ══════════════ */
   .modal-overlay{display:none;position:fixed;inset:0;background:rgba(3,3,8,0.86);z-index:10000;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(10px);}
   .modal-overlay.active{display:flex;}
-  .modal-box{background:linear-gradient(180deg,#141426,#0f0f1e);border:1px solid rgba(124,106,247,0.62);border-radius:16px;max-width:540px;width:100%;max-height:86vh;overflow-y:auto;padding:22px 24px;position:relative;animation:modalIn .22s cubic-bezier(.2,.9,.3,1.1);box-shadow:0 26px 64px -20px rgba(0,0,0,0.82), 0 18px 46px -20px rgba(124,106,247,0.36);}
-  .modal-box::before{content:'';position:absolute;top:-1px;left:-1px;right:-1px;height:2.5px;border-radius:16px 16px 0 0;background:linear-gradient(90deg,var(--violet),var(--cyan));}
+  .modal-box{background:linear-gradient(180deg,#141426,#0f0f1e);border:1px solid rgba(124,106,247,0.62);border-radius:14px;max-width:520px;width:100%;max-height:86vh;overflow-y:auto;padding:20px 22px;position:relative;animation:modalIn .22s cubic-bezier(.2,.9,.3,1.1);box-shadow:0 26px 64px -20px rgba(0,0,0,0.82), 0 18px 46px -20px rgba(124,106,247,0.36);}
+  .modal-box::before{content:'';position:absolute;top:-1px;left:-1px;right:-1px;height:2.5px;border-radius:14px 14px 0 0;background:linear-gradient(90deg,var(--violet),var(--cyan));}
   @keyframes modalIn{from{opacity:0;transform:scale(0.96) translateY(8px);}to{opacity:1;transform:scale(1) translateY(0);}}
   .modal-close{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;background:var(--surface-2);border:1px solid var(--border-hi);color:var(--text-dim);font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s;z-index:3;}
   .modal-close:hover{background:var(--border-hi);color:#fff;}
   .modal-head{display:flex;align-items:center;gap:11px;margin-bottom:8px;padding-right:34px;}
   .modal-icon-box{width:40px;height:40px;flex-shrink:0;border-radius:10px;background:linear-gradient(160deg,#1b1b32,#101020);border:1px solid var(--border-hi);display:flex;align-items:center;justify-content:center;font-size:19px;}
-  .modal-title{font-family:var(--font-display);font-size:18px;font-weight:700;letter-spacing:-0.02em;color:#fff;line-height:1.25;}
-  .modal-subtitle{font-size:13.2px;color:#cbd5e1;margin-bottom:12px;line-height:1.5;}
+  .modal-title{font-family:var(--font-display);font-size:17.5px;font-weight:700;letter-spacing:-0.02em;color:#fff;line-height:1.25;}
+  .modal-subtitle{font-size:12.5px;color:#cbd5e1;margin-bottom:12px;line-height:1.5;}
   .modal-section{margin-bottom:12px;}
   .modal-section h4{font-family:var(--font-body);font-size:11px;font-weight:600;color:var(--violet-hi);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;}
-  .modal-list{list-style:none;display:flex;flex-direction:column;gap:5px;font-size:13px;}
-  .modal-list li{font-size:13px;color:#cbd5e1;display:flex;align-items:flex-start;gap:8px;line-height:1.45;}
+  .modal-list{list-style:none;display:flex;flex-direction:column;gap:5px;font-size:12.5px;}
+  .modal-list li{font-size:12.5px;color:#cbd5e1;display:flex;align-items:flex-start;gap:8px;line-height:1.45;}
   .modal-list li::before{content:'→';color:var(--cyan);font-weight:700;flex-shrink:0;}
   .tech-showcase{border:1px solid var(--border-hi);border-radius:10px;padding:9px 10px;background:#0d0d18;}
   .modal-tags{display:flex;flex-wrap:wrap;gap:6px;}
-  .modal-tag{font-size:12px;background:var(--surface-2);border:1px solid var(--border-hi);color:#e2e8f0;padding:4px 10px 4px 5px;border-radius:8px;font-weight:500;font-family:var(--font-body);letter-spacing:0;display:inline-flex;align-items:center;gap:6px;}
+  .modal-tag{font-size:11.5px;background:var(--surface-2);border:1px solid var(--border-hi);color:#e2e8f0;padding:4px 10px 4px 5px;border-radius:8px;font-weight:500;font-family:var(--font-body);letter-spacing:0;display:inline-flex;align-items:center;gap:6px;}
   .modal-tag-avatar{width:20px;height:20px;border-radius:5px;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;}
   .modal-tag-avatar svg{width:13px;height:13px;display:block;}
   .modal-result{background:linear-gradient(135deg,rgba(61,220,155,0.1),rgba(61,220,155,0.03));border:1px solid rgba(61,220,155,0.28);border-radius:9px;padding:10px 13px;}
-  .modal-result .result-label{font-family:var(--font-body);font-size:10.8px;font-weight:600;color:var(--emerald);letter-spacing:0.04em;text-transform:uppercase;margin-bottom:2px;}
-  .modal-result p{font-size:13px;color:#d6efe5;line-height:1.45;}
+  .modal-result .result-label{font-family:var(--font-body);font-size:10.5px;font-weight:600;color:var(--emerald);letter-spacing:0.04em;text-transform:uppercase;margin-bottom:2px;}
+  .modal-result p{font-size:12.5px;color:#d6efe5;line-height:1.45;}
   .modal-cta{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;}
-  .modal-btn{padding:10px 16px;border-radius:8px;font-weight:600;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:1 1 170px;transition:transform .2s;}
+  .modal-btn{padding:10px 16px;border-radius:8px;font-weight:600;font-size:12.8px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:1 1 170px;transition:transform .2s;}
   .modal-btn:hover{transform:translateY(-1px);}
   .modal-btn.primary{background:linear-gradient(135deg,var(--violet),var(--violet-dim));color:#fff;}
   .modal-btn.wa{background:#25D366;color:#fff;}
   .modal-btn .btn-icon-wrap{width:15px;height:15px;display:inline-flex;align-items:center;}
   .modal-btn .btn-icon-wrap svg{width:100%;height:100%;}
 
-  .legal-body p{font-size:13px;color:#cbd5e1;line-height:1.56;margin-bottom:8px;}
-  .legal-body h4{font-family:var(--font-display);font-size:11.5px;font-weight:600;color:var(--cyan);text-transform:uppercase;letter-spacing:0.03em;margin:12px 0 4px;}
-  .legal-body ul{margin:0 0 8px 18px;color:#cbd5e1;font-size:13px;line-height:1.52;}
+  .legal-body p{font-size:12.5px;color:#cbd5e1;line-height:1.55;margin-bottom:8px;}
+  .legal-body h4{font-family:var(--font-display);font-size:11px;font-weight:600;color:var(--cyan);text-transform:uppercase;letter-spacing:0.03em;margin:12px 0 4px;}
+  .legal-body ul{margin:0 0 8px 18px;color:#cbd5e1;font-size:12.5px;line-height:1.52;}
   .legal-body strong{color:#fff;font-weight:600;}
   .legal-body a{color:var(--cyan);text-decoration:underline;}
 
@@ -626,16 +626,16 @@
   .cdl-item p,.cdl-item a{font-size:14px;color:var(--text-dim);text-decoration:none;font-weight:400;}
   .cdl-item a:hover{color:#fff;}
 
-  .audit-form-card{background:var(--surface);border:1px solid var(--border-hi);border-radius:16px;padding:24px 24px;box-shadow:var(--glow);}
-  .audit-form-card h3{font-family:var(--font-display);font-size:18px;font-weight:700;margin-bottom:4px;letter-spacing:-0.02em;}
-  .audit-form-card .af-sub{font-size:12.5px;color:var(--text-faint);margin-bottom:16px;}
+  .audit-form-card{background:var(--surface);border:1px solid var(--border-hi);border-radius:16px;padding:22px;box-shadow:var(--glow);}
+  .audit-form-card h3{font-family:var(--font-display);font-size:17px;font-weight:700;margin-bottom:4px;letter-spacing:-0.02em;}
+  .audit-form-card .af-sub{font-size:12px;color:var(--text-faint);margin-bottom:14px;}
   .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-  .form-group{margin-bottom:12px;}
-  .form-group label{display:block;font-family:'DM Sans',sans-serif;font-size:11.5px;font-weight:600;color:#e2e8f0;margin-bottom:5px;letter-spacing:0;}
+  .form-group{margin-bottom:11px;}
+  .form-group label{display:block;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;color:#e2e8f0;margin-bottom:4px;letter-spacing:0;}
   .form-group input[type="text"],
   .form-group input[type="email"],
   .form-group input[type="tel"],
-  .form-group textarea{width:100%;background:var(--bg-soft);border:1px solid var(--border-hi);border-radius:9px;padding:9px 12px;color:#fff;font-family:'DM Sans',sans-serif;font-size:13px;transition:border-color .2s;}
+  .form-group textarea{width:100%;background:var(--bg-soft);border:1px solid var(--border-hi);border-radius:9px;padding:8px 11px;color:#fff;font-family:'DM Sans',sans-serif;font-size:12.5px;transition:border-color .2s;}
   .form-group input::placeholder,.form-group textarea::placeholder{color:#64748b;}
   .form-group input:focus,.form-group textarea:focus{border-color:var(--cyan);outline:none;}
   .form-group textarea{min-height:72px;resize:vertical;}
@@ -644,8 +644,8 @@
   .check-pill{
     display:flex; align-items:center; gap:10px;
     background:var(--bg-soft); border:1px solid var(--border-hi); border-radius:9px;
-    padding:9px 12px; font-family:'DM Sans',sans-serif; font-size:12.5px; font-weight:500;
-    letter-spacing:0; color:#e2e8f0; cursor:pointer; line-height:1.35;
+    padding:8px 11px; font-family:'DM Sans',sans-serif; font-size:12px; font-weight:500;
+    letter-spacing:0; color:#e2e8f0; cursor:pointer; line-height:1.3;
     transition:border-color .18s ease, background .18s ease;
   }
   .check-pill span{flex:1;}
@@ -656,14 +656,14 @@
   .check-pill input[type="checkbox"],
   .consent-item input[type="checkbox"]{
     appearance:none; -webkit-appearance:none;
-    width:16px; height:16px; min-width:16px; border-radius:5px;
+    width:15px; height:15px; min-width:15px; border-radius:4px;
     border:1.5px solid var(--border-hi); background:var(--surface-2);
     display:inline-grid; place-content:center; cursor:pointer; flex-shrink:0;
     margin:0; transition:background .16s ease, border-color .16s ease, box-shadow .16s ease;
   }
   .check-pill input[type="checkbox"]::before,
   .consent-item input[type="checkbox"]::before{
-    content:''; width:9px; height:9px;
+    content:''; width:8.5px; height:8.5px;
     clip-path:polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
     transform:scale(0); transition:transform .14s ease; background:#fff;
   }
@@ -681,11 +681,11 @@
   }
 
   .consent-box{background:rgba(124,106,247,0.06);border:1px solid var(--border-hi);border-radius:10px;padding:11px 13px;margin-bottom:13px;}
-  .consent-item{display:flex;align-items:flex-start;gap:10px;font-family:'DM Sans',sans-serif;font-size:11.5px;color:var(--text-dim);line-height:1.5;cursor:pointer;}
+  .consent-item{display:flex;align-items:flex-start;gap:9px;font-family:'DM Sans',sans-serif;font-size:11px;color:var(--text-dim);line-height:1.45;cursor:pointer;}
   .consent-item input[type="checkbox"]{margin-top:2px;}
   .consent-item + .consent-item{margin-top:9px;padding-top:9px;border-top:1px solid var(--border);}
   .consent-item a,.consent-item button.link-inline{color:var(--cyan);background:none;border:none;font:inherit;text-decoration:underline;cursor:pointer;padding:0;}
-  .form-status{display:none;margin-top:12px;padding:11px 13px;border-radius:9px;font-size:13px;line-height:1.5;}
+  .form-status{display:none;margin-top:12px;padding:11px 13px;border-radius:9px;font-size:12.5px;line-height:1.5;}
   .form-status.show{display:block;}
   .form-status.ok{background:rgba(61,220,155,0.12);border:1px solid rgba(61,220,155,0.35);color:#c8f6e3;}
   .form-status.err{background:rgba(242,97,138,0.12);border:1px solid rgba(242,97,138,0.4);color:#ffd2e0;}
@@ -697,16 +697,16 @@
   .cred-item span{color:var(--violet-hi);font-family:var(--font-display);font-weight:700;font-size:13.5px;}
   .cred-sep{color:var(--text-faint);opacity:0.45;}
 
-  footer{background:#040408;padding:42px 28px 24px;border-top:1px solid var(--border);}
-  .footer-top{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:34px;margin-bottom:28px;}
-  .footer-brand p{font-size:12.5px;color:var(--text-faint);line-height:1.6;margin-top:10px;max-width:270px;}
-  .footer-col h4{font-family:var(--font-display);font-size:11px;font-weight:600;color:var(--violet-hi);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:11px;}
-  .footer-col a,.footer-col button.footer-link{display:block;font-size:12.5px;color:var(--text-faint);text-decoration:none;margin-bottom:7px;transition:color .2s;background:none;border:none;padding:0;cursor:pointer;font-family:inherit;text-align:left;}
+  footer{background:#040408;padding:36px 36px 20px;border-top:1px solid var(--border);}
+  .footer-top{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:34px;margin-bottom:26px;}
+  .footer-brand p{font-size:12px;color:var(--text-faint);line-height:1.55;margin-top:9px;max-width:270px;}
+  .footer-col h4{font-family:var(--font-display);font-size:11px;font-weight:600;color:var(--violet-hi);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;}
+  .footer-col a,.footer-col button.footer-link{display:block;font-size:12px;color:var(--text-faint);text-decoration:none;margin-bottom:6px;line-height:1.55;transition:color .2s;background:none;border:none;padding:0;cursor:pointer;font-family:inherit;text-align:left;}
   .footer-col a:hover,.footer-col button.footer-link:hover{color:#fff;}
-  .footer-bottom{max-width:1280px;margin:0 auto;border-top:1px solid var(--border);padding-top:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
-  .footer-bottom p{font-size:11.5px;color:var(--text-dim);}
+  .footer-bottom{max-width:1280px;margin:0 auto;border-top:1px solid var(--border);padding-top:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+  .footer-bottom p{font-size:11px;color:var(--text-dim);}
   .footer-legal-links{display:flex;flex-wrap:wrap;gap:14px;}
-  .footer-legal-links button{background:none;border:none;color:var(--cyan);font-size:11.5px;font-weight:500;font-family:'DM Sans',sans-serif;letter-spacing:0;cursor:pointer;text-decoration:underline;padding:0;}
+  .footer-legal-links button{background:none;border:none;color:var(--cyan);font-size:11px;font-weight:500;font-family:'DM Sans',sans-serif;letter-spacing:0;cursor:pointer;text-decoration:underline;padding:0;}
 
   /* Consent Banner */
   .consent-banner{display:none;position:fixed;left:18px;right:18px;bottom:18px;z-index:12000;max-width:660px;margin:0 auto;background:rgba(14,14,26,0.97);border:1px solid var(--border-hi);border-radius:13px;padding:14px 18px;box-shadow:0 20px 60px -10px rgba(0,0,0,0.85);backdrop-filter:blur(12px);}
@@ -721,7 +721,6 @@
   /* ══════════════ RESPONSIVE ══════════════ */
   @media (max-width:1120px){
     .hero{grid-template-columns:1fr;padding:42px 24px 28px;gap:34px;}
-    .hero-graph-card{margin-left:0;max-width:520px;}
     .split-row{grid-template-columns:1fr;gap:28px;}
     .split-row.reverse .split-media{order:0;}
     .stats-bar{grid-template-columns:repeat(3,1fr);margin:16px 24px 0;}
@@ -738,12 +737,194 @@
     .section-wrap,.divider,.credentials,footer{padding-left:18px;padding-right:18px;}
     .hero{padding:34px 18px 22px;}
     .stats-bar{grid-template-columns:1fr 1fr;margin:14px 18px 0;padding:20px 18px;}
-    .pillar-tabs,.pillar-cards,.cards-grid,.steps-grid,.why-grid,.industry-grid,.form-row,.pillar-checks,.ind-modal-savings,.fv-status-grid,.fv-pipe-pills{grid-template-columns:1fr;}
+    .pillar-tabs,.pillar-cards,.cards-grid,.steps-grid,.why-grid,.industry-grid,.form-row,.pillar-checks,.ind-modal-savings{grid-template-columns:1fr;}
     .split-stack{gap:44px;}
     .upi-box{flex-direction:column;text-align:center;}
     .footer-top{grid-template-columns:1fr;gap:24px;}
     .modal-box{padding:20px 18px;}
     .section-pad{padding:56px 0;}
+  }
+</style>
+
+<style id="precision-ui-overrides">
+  /* 1. Full-width, non-clipped Feature Visual Cards */
+  .feature-visual-card,
+  .hero-graph-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 16px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .fv-status-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    margin-bottom: 10px !important;
+  }
+  .fv-status-box {
+    padding: 10px 8px !important;
+    overflow: hidden !important;
+    min-width: 0 !important;
+  }
+  .fv-sb-kicker {
+    font-size: 9px !important;
+    letter-spacing: 0.03em !important;
+    line-height: 1.25 !important;
+    white-space: nowrap !important;
+  }
+  .fv-sb-title {
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+  }
+  .fv-sb-sub {
+    font-size: 10.5px !important;
+    line-height: 1.35 !important;
+  }
+  .fv-pipe-pills {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+  .fv-pill {
+    padding: 6px 4px !important;
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+  }
+  .split-bullets li {
+    display: block !important;
+    position: relative !important;
+    padding-left: 28px !important;
+  }
+  .split-bullets li::before {
+    position: absolute !important;
+    left: 0 !important;
+    top: 2px !important;
+  }
+  .split-bullets code,
+  .legal-body code {
+    display: inline !important;
+  }
+
+  /* 2. Top Hero & MSME Badge Sizing */
+  .hero {
+    padding: 48px 36px 36px !important;
+    gap: 40px !important;
+  }
+  .hero-badge {
+    font-size: 10.5px !important;
+    padding: 5px 12px !important;
+    margin-bottom: 14px !important;
+    letter-spacing: 0.02em !important;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 3.4vw, 42px) !important;
+    line-height: 1.15 !important;
+    margin-bottom: 14px !important;
+  }
+  .hero-sub {
+    font-size: 14.5px !important;
+    line-height: 1.6 !important;
+    margin-bottom: 22px !important;
+  }
+
+  /* 3. Contact Form & Checkbox Spacing */
+  .audit-form-card {
+    padding: 22px !important;
+  }
+  .audit-form-card h3 {
+    font-size: 17px !important;
+    margin-bottom: 4px !important;
+  }
+  .audit-form-card .af-sub {
+    font-size: 12px !important;
+    margin-bottom: 14px !important;
+  }
+  .form-group {
+    margin-bottom: 11px !important;
+  }
+  .form-group label {
+    font-size: 11px !important;
+    margin-bottom: 4px !important;
+  }
+  .form-group input[type="text"],
+  .form-group input[type="email"],
+  .form-group input[type="tel"],
+  .form-group textarea {
+    font-size: 12.5px !important;
+    padding: 8px 11px !important;
+  }
+  .check-pill {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 8px 11px !important;
+    font-size: 12px !important;
+    line-height: 1.3 !important;
+  }
+  .check-pill input[type="checkbox"] {
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+    width: 15px !important;
+    height: 15px !important;
+    min-width: 15px !important;
+  }
+  .consent-item {
+    font-size: 11px !important;
+    line-height: 1.45 !important;
+    gap: 9px !important;
+  }
+
+  /* 4. Pop-Up Modals & Footer Sizing */
+  .modal-box {
+    max-width: 520px !important;
+    padding: 20px 22px !important;
+    border-radius: 14px !important;
+  }
+  .modal-title {
+    font-size: 17.5px !important;
+  }
+  .modal-subtitle {
+    font-size: 12.5px !important;
+    margin-bottom: 12px !important;
+    line-height: 1.5 !important;
+  }
+  .modal-list li {
+    font-size: 12.5px !important;
+    line-height: 1.45 !important;
+  }
+  footer {
+    padding: 36px 36px 20px !important;
+  }
+  .footer-brand p,
+  .footer-col a,
+  .footer-col button.footer-link {
+    font-size: 12px !important;
+    line-height: 1.55 !important;
+    margin-bottom: 6px !important;
+  }
+  .footer-bottom p,
+  .footer-legal-links button {
+    font-size: 11px !important;
+  }
+
+  /* Safe mobile adaptation for feature visual grids */
+  @media (max-width: 520px) {
+    .hero {
+      padding: 32px 18px 22px !important;
+      gap: 26px !important;
+    }
+    footer {
+      padding: 28px 18px 18px !important;
+    }
+    .fv-status-grid {
+      grid-template-columns: 1fr !important;
+    }
+    .fv-pipe-pills {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
   }
 </style>
 </head>
@@ -886,7 +1067,7 @@
             <ul class="split-bullets">
               <li>Instant sync from Meta Lead Ads, Google Ads, landing forms &amp; WhatsApp</li>
               <li>Unbundled DPDP Act 2023 consent logs attached to every submission</li>
-              <li>Hidden UTM, <code>fbclid</code>, and <code>gclid</code> capture preserved per prospect</li>
+              <li>Hidden UTM, <strong>fbclid</strong>, and <strong>gclid</strong> capture preserved per prospect</li>
             </ul>
             <a href="#solutions" data-open-pillar="pillar-1" class="split-link">Explore Acquisition &amp; Funnels &#8594;</a>
           </div>
@@ -952,7 +1133,7 @@
               <div class="fv-compact-fallback">
                 <div class="fv-status-grid">
                   <div class="fv-status-box cyan">
-                    <div class="fv-sb-kicker">CONVERSATIONAL AI</div>
+                    <div class="fv-sb-kicker">MULTILINGUAL AI</div>
                     <div class="fv-sb-title">3 Languages</div>
                     <div class="fv-sb-sub">HI &bull; PA &bull; EN replies</div>
                   </div>
@@ -962,7 +1143,7 @@
                     <div class="fv-sb-sub">Multi-LLM intent</div>
                   </div>
                   <div class="fv-status-box emerald">
-                    <div class="fv-sb-kicker">SALES HANDOFF</div>
+                    <div class="fv-sb-kicker">INSTANT HANDOFF</div>
                     <div class="fv-sb-title">Instant</div>
                     <div class="fv-sb-sub">WA &amp; Slack summary</div>
                   </div>
@@ -988,7 +1169,7 @@
             <h3 class="split-title">Revenue Attribution, Billing &amp; Outcomes</h3>
             <p class="split-desc">Close the loop from ad click to paid invoice with GA4 + Meta CAPI tracking, automated calendar booking, GST-ready invoice workflows, and Razorpay payment links.</p>
             <ul class="split-bullets">
-              <li>Hybrid Pixel + server-side Meta CAPI with <code>event_id</code> deduplication</li>
+              <li>Hybrid Pixel + server-side Meta CAPI with <strong>event_id</strong> deduplication</li>
               <li>Automated 24-hr / 2-hr booking reminders to cut preventable no-shows</li>
               <li>Instant Razorpay payment links and scheduled overdue recovery nudges</li>
             </ul>
@@ -1084,7 +1265,7 @@
   <section class="section-wrap" id="ai-systems" aria-labelledby="ai-title">
     <div class="section-label reveal">AI Systems Library</div>
     <h2 class="section-title reveal" id="ai-title">Enterprise AI Built for Real Budgets</h2>
-    <p class="section-subtitle reveal">Frontier LLM Orchestration (Claude, GPT-4o &amp; Gemini), grounded RAG knowledge bases, and human-in-the-loop governance.</p>
+    <p class="section-subtitle reveal">Multi-LLM Engine (Claude, GPT-4o &amp; Gemini), grounded RAG knowledge bases, and human-in-the-loop governance.</p>
     <div class="cards-grid" id="aiGrid"></div>
   </section>
 
@@ -1101,7 +1282,7 @@
         <h3>Local Search to Confirmed Booking</h3>
         <div class="bp-block"><h4>Challenge</h4><p>Slow desk callbacks and missed WhatsApp chats leak high-intent bookings.</p></div>
         <div class="bp-block"><h4>System Stack</h4>
-          <div class="bp-stack"><span>GBP &amp; Local SEO</span><span>Landing Page</span><span>DPDP Form</span><span>WhatsApp AI</span><span>Calendar Sync</span><span>Workflow Engine</span></div>
+          <div class="bp-stack"><span>GBP &amp; Local SEO</span><span>Landing Page</span><span>DPDP Form</span><span>WhatsApp AI</span><span>Calendar Sync</span><span>Dedicated Workflow Engine</span></div>
         </div>
         <div class="bp-outcome"><strong>Target Outcome</strong><p>Instant lead response, zero missed follow-ups, and 24-hr / 2-hr auto reminders.</p></div>
       </article>
@@ -1111,7 +1292,7 @@
         <h3>Signal-Resilient Ads &amp; Order Recovery</h3>
         <div class="bp-block"><h4>Challenge</h4><p>Browser signal loss inflates CPL/CAC while unrecovered carts erode margins.</p></div>
         <div class="bp-block"><h4>System Stack</h4>
-          <div class="bp-stack"><span>GA4 + Consent Mode v2</span><span>Meta CAPI</span><span>Workflow Engine</span><span>WA Cart Recovery</span><span>Stock Alerts</span><span>Encrypted Cloud DB</span></div>
+          <div class="bp-stack"><span>GA4 + Consent Mode v2</span><span>Meta CAPI</span><span>Dedicated Workflow Engine</span><span>WA Cart Recovery</span><span>Stock Alerts</span><span>Encrypted Cloud DB (RLS)</span></div>
         </div>
         <div class="bp-outcome"><strong>Target Outcome</strong><p>Cleaner attribution, lower CPL/CAC waste, and automated post-purchase alerts.</p></div>
       </article>
@@ -1121,7 +1302,7 @@
         <h3>Omnichannel CRM to Automated Billing</h3>
         <div class="bp-block"><h4>Challenge</h4><p>Scattered ad/WhatsApp leads and manual invoicing slow pipeline and cash flow.</p></div>
         <div class="bp-block"><h4>System Stack</h4>
-          <div class="bp-stack"><span>UTM Governance</span><span>CRM Pipeline</span><span>Enterprise AI Scoring</span><span>Workflow Engine</span><span>GST-Ready Invoices</span><span>Razorpay</span></div>
+          <div class="bp-stack"><span>UTM Governance</span><span>CRM Pipeline</span><span>Multi-LLM Engine</span><span>Dedicated Workflow Engine</span><span>GST-Ready Invoices</span><span>Razorpay</span></div>
         </div>
         <div class="bp-outcome"><strong>Target Outcome</strong><p>Faster lead response, rich handoffs, and automated Razorpay billing.</p></div>
       </article>
@@ -1148,7 +1329,7 @@
     <div class="section-wrap">
       <div class="section-label reveal">Technology Stack</div>
       <h2 class="section-title reveal" id="tech-title">Enterprise Tools. Client-Owned Data.</h2>
-      <p class="section-subtitle reveal">Cloud automation, encrypted databases, Frontier LLM orchestration, and privacy-ready marketing analytics.</p>
+      <p class="section-subtitle reveal">Cloud automation, encrypted databases, Multi-LLM Engine (Claude, GPT-4o &amp; Gemini), and privacy-ready marketing analytics.</p>
       <div class="tech-grid" id="techGrid"></div>
       <p class="tech-note">Cyan-bordered badges denote our 2026 AI, GEO &amp; server-side attribution stack.</p>
     </div>
@@ -1465,7 +1646,7 @@
   </div>
 </footer>
 
-<!-- ══════════════ COMPACT MODALS (540px, 22px 24px) ══════════════ -->
+<!-- ══════════════ COMPACT MODALS ══════════════ -->
 <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="mTitle" onclick="closeModal(event)">
   <div class="modal-box" id="modalBox">
     <button class="modal-close" type="button" aria-label="Close details dialog" onclick="closeModalBtn()">&#10005;</button>
@@ -1585,7 +1766,7 @@ const TECH_BADGES = [
   { test:/whatsapp/i, key:'whatsapp' },
   { test:/meta|capi/i, key:'meta' },
   { test:/ga4|analytics|consent mode/i, key:'ga4' },
-  { test:/multi-llm|frontier llm|enterprise ai reasoning/i, key:'multillm' },
+  { test:/multi-llm|frontier llm|enterprise ai/i, key:'multillm' },
   { test:/claude/i, key:'claude' },
   { test:/gpt|openai/i, key:'openai' },
   { test:/rag|vector/i, key:'rag' },
@@ -1737,10 +1918,10 @@ const workflows = [
     result:"Automated billing and faster payment recovery." },
   { icon:"&#129302;", num:"Workflow 04", title:"AI Customer Support Bot",
     card:"24/7 Conversational AI Flows trained on your business to qualify & book.",
-    tagsShort:["Conversational AI","LLM API","Workflow Engine"],
+    tagsShort:["Conversational AI","Multi-LLM Engine","Workflow Engine"],
     subtitle:"Resolve routine questions instantly and capture every after-hours enquiry.",
     list:["Answer FAQs from approved company docs","Qualify prospects with structured questions","Book directly into team calendars","Sync verified lead consent to CRM","Hand edge cases to staff with context"],
-    tags:["Conversational AI Flows","LLM API","Dedicated Workflow Engine","Encrypted Cloud DB (RLS)","Google Calendar"],
+    tags:["Conversational AI Flows","Multi-LLM Engine (Claude, GPT-4o & Gemini)","Dedicated Workflow Engine","Encrypted Cloud DB (RLS)"],
     result:"Lower support load and instant after-hours lead capture." },
   { icon:"&#128202;", num:"Workflow 05", title:"Data Pipeline & Reporting",
     card:"Consolidate multi-app metrics into automated dashboards and digests.",
@@ -1797,17 +1978,17 @@ const aiFlows = [
     result:"Captures peak-hour calls with structured CRM notes." },
   { icon:"&#129504;", tag:"Agentic AI", title:"Agentic AI Workflows",
     card:"Multi-step agents that research, draft & coordinate under human approval.",
-    tagsShort:["LangChain","Multi-LLM","Workflow Engine"],
-    subtitle:"Pair deterministic workflow rules with AI reasoning safely.",
+    tagsShort:["LangChain","Multi-LLM Engine","Workflow Engine"],
+    subtitle:"Pair deterministic workflow rules with Multi-LLM reasoning safely.",
     list:["Research leads before scheduled calls","Draft tailored proposals from templates","Coordinate email, CRM & billing steps","Pause for approval on sensitive actions","Maintain auditable execution logs"],
-    tags:["LangChain Agents","Frontier LLM Orchestration (Claude, GPT-4o & Gemini)","Dedicated Workflow Engine"],
+    tags:["LangChain Agents","Multi-LLM Engine (Claude, GPT-4o & Gemini)","Dedicated Workflow Engine"],
     result:"Hours of prep compressed into minutes with oversight." },
   { icon:"&#128218;", tag:"RAG", title:"RAG Knowledge Assistant",
     card:"Cited AI grounded strictly in your PDFs, SOPs & pricing.",
-    tagsShort:["RAG","Encrypted Cloud DB","Multi-LLM"],
+    tagsShort:["RAG","Encrypted Cloud DB","Multi-LLM Engine"],
     subtitle:"Query verified internal knowledge with exact source citations.",
     list:["Index SOPs, catalogs & policy PDFs","Answer strictly from approved docs","Cite sources to minimize guesswork","Refresh files cleanly without retraining","Deploy on web, WhatsApp & Slack"],
-    tags:["RAG + Vector Search","Encrypted Cloud DB (RLS)","Frontier LLM Orchestration (Claude, GPT-4o & Gemini)","Dedicated Workflow Engine"],
+    tags:["RAG + Vector Search","Encrypted Cloud DB (RLS)","Multi-LLM Engine (Claude, GPT-4o & Gemini)","Dedicated Workflow Engine"],
     result:"Fast, consistent, citation-backed answers." },
   { icon:"&#128196;", tag:"Document AI", title:"AI Document Intelligence",
     card:"Extract line items & GST fields from invoice photos and PDFs.",
@@ -1825,24 +2006,24 @@ const aiFlows = [
     result:"Stronger local trust and faster issue recovery." },
   { icon:"&#128241;", tag:"Content AI", title:"AI Content & Social Engine",
     card:"Draft, repurpose & queue consistent brand copy across channels.",
-    tagsShort:["LLM API","Workflow Engine","Meta API"],
+    tagsShort:["Multi-LLM Engine","Workflow Engine","Meta API"],
     subtitle:"Structured drafting flows keeping editorial approval with your team.",
     list:["Repurpose briefs across social & WA","Draft product copy from catalogs","Queue approved posts on schedule","Organize creative variants for testing","Keep brand voice consistent"],
-    tags:["LLM API","Dedicated Workflow Engine","Meta Business","Google Workspace APIs"],
+    tags:["Multi-LLM Engine (Claude, GPT-4o & Gemini)","Dedicated Workflow Engine","Meta Business","Google Workspace APIs"],
     result:"Consistent publishing without bloated retainers." },
   { icon:"&#127919;", tag:"Sales AI", title:"AI Lead Scoring & Call Summaries",
     card:"Prioritize hot enquiries and push call notes straight to CRM.",
-    tagsShort:["Multi-LLM","CRM","Workflow Engine"],
+    tagsShort:["Multi-LLM Engine","CRM","Workflow Engine"],
     subtitle:"Focus rep time on enquiries most likely to convert.",
     list:["Score leads by fit, urgency & intent","Surface hot enquiries first in queues","Summarize objections and next steps","Draft CRM follow-up notes automatically","Calibrate scoring against closed deals"],
-    tags:["Enterprise AI Reasoning Engine","Dedicated Workflow Engine","Encrypted Cloud DB (RLS)"],
+    tags:["Multi-LLM Engine (Claude, GPT-4o & Gemini)","Dedicated Workflow Engine","Encrypted Cloud DB (RLS)"],
     result:"Sharper sales focus and higher close efficiency." },
   { icon:"&#129520;", tag:"Multi-Agent", title:"Multi-Agent Orchestration",
     card:"Research, drafting & QA sub-agents collaborating inside guardrails.",
     tagsShort:["Workflow Engine","LangChain","Multi-Agent"],
     subtitle:"Decompose complex work into specialized, reviewable agent steps.",
     list:["Assign research, drafting & QA roles","Pass validated state between steps","Blend deterministic rules with AI","Log inputs and decisions per node","Pause on low-confidence outputs"],
-    tags:["Dedicated Workflow Engine","LangChain Agents","Frontier LLM Orchestration (Claude, GPT-4o & Gemini)"],
+    tags:["Dedicated Workflow Engine","LangChain Agents","Multi-LLM Engine (Claude, GPT-4o & Gemini)"],
     result:"Predictable execution for multi-stage operations." },
   { icon:"&#128268;", tag:"MCP Hub", title:"MCP-Connected Enterprise Hub",
     card:"Expose governed CRM, stock & billing tools to AI via MCP.",
@@ -1853,10 +2034,10 @@ const aiFlows = [
     result:"Future-proof integration layer for enterprise AI." },
   { icon:"&#128172;", tag:"Fast Prototyping", title:"Prompt-to-Workflow Acceleration",
     card:"Turn plain-English or Hindi SOPs into tested workflows fast.",
-    tagsShort:["Workflow Engine","LLM API","Encrypted Cloud DB"],
+    tagsShort:["Workflow Engine","Multi-LLM Engine","Encrypted Cloud DB"],
     subtitle:"AI-assisted drafting hardened with engineering QA before launch.",
     list:["Convert SOP text into workflow drafts","Iterate triggers & branches rapidly","Add retries, validation & error alerts","Document flows cleanly for teams","Shorten idea-to-demo turnaround"],
-    tags:["Dedicated Workflow Engine","LLM API","Encrypted Cloud DB (RLS)"],
+    tags:["Dedicated Workflow Engine","Multi-LLM Engine (Claude, GPT-4o & Gemini)","Encrypted Cloud DB (RLS)"],
     result:"Faster iteration as operations evolve." },
   { icon:"&#128737;&#65039;", tag:"AI Governance", title:"Human-in-the-Loop Governance",
     card:"Approval gates on payments, refunds & contracts with audit trails.",
@@ -1867,10 +2048,10 @@ const aiFlows = [
     result:"Enterprise control on every automated action." },
   { icon:"&#127760;", tag:"Multilingual AI", title:"Multilingual AI (Hindi, Punjabi & English)",
     card:"Serve regional & global buyers across text, mixed slang & voice notes.",
-    tagsShort:["LLM API","WhatsApp","Workflow Engine"],
+    tagsShort:["Multi-LLM Engine","WhatsApp","Workflow Engine"],
     subtitle:"Built for real mixed-language Indian and global conversations.",
     list:["Handle Hindi, Punjabi & English seamlessly","Transcribe WhatsApp voice notes accurately","Auto-match buyer language preference","Keep brand tone uniform across tongues","Escalate cleanly in the same language"],
-    tags:["LLM API","WhatsApp Cloud API","Dedicated Workflow Engine"],
+    tags:["Multi-LLM Engine (Claude, GPT-4o & Gemini)","WhatsApp Cloud API","Dedicated Workflow Engine"],
     result:"Removes language friction for Punjab & global buyers." }
 ];
 
@@ -1952,13 +2133,13 @@ const industries = [
 
 /* ══════ STREAMLINED 10-ITEM ENTERPRISE TECH STACK ══════ */
 const techStack = [
-  { name:'n8n Workflow Engine', isNew:false },
+  { name:'Dedicated Workflow Engine', isNew:false },
   { name:'Encrypted Cloud DB (RLS)', isNew:false },
   { name:'Conversational AI Flows', isNew:false },
   { name:'WhatsApp Cloud API', isNew:false },
   { name:'Meta CAPI & Deduplication', isNew:true },
   { name:'GA4 & Consent Mode v2', isNew:true },
-  { name:'Multi-LLM Orchestration (Claude, GPT-4o & Gemini)', isNew:true },
+  { name:'Multi-LLM Engine (Claude, GPT-4o & Gemini)', isNew:true },
   { name:'RAG + Vector Knowledge', isNew:true },
   { name:'Voice AI & REST Webhooks', isNew:true },
   { name:'Razorpay & 24/7 Monitoring', isNew:false }
@@ -2069,7 +2250,7 @@ const LEGAL_DOCS = {
       <h4>2. Personal Data Collected</h4>
       <ul>
         <li>Audit enquiries: name, business name, phone/WhatsApp, work email, service interest, goal, and optional marketing preference.</li>
-        <li>Attribution tags (when present in URL): <code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>, <code>utm_content</code>, <code>utm_term</code>, <code>fbclid</code>, <code>gclid</code>.</li>
+        <li>Attribution tags (when present in URL): <strong>utm_source</strong>, <strong>utm_medium</strong>, <strong>utm_campaign</strong>, <strong>utm_content</strong>, <strong>utm_term</strong>, <strong>fbclid</strong>, <strong>gclid</strong>.</li>
         <li>Optional analytics cookies (GTM &amp; Meta Pixel) loaded <em>only</em> after explicit consent.</li>
       </ul>
       <h4>3. Purpose &amp; Lawful Basis</h4>
