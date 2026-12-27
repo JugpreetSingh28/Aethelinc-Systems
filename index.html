@@ -1251,13 +1251,24 @@ html body a.logo .brand-logo{top:2.1px;}
 html body .about-avatar .brand-logo{top:1.8px;}
 </style>
 <style id="v15">
-.company-profile{margin-top:16px;background:var(--surface);border:1px solid var(--border-hi);border-radius:11px;padding:18px 20px;text-align:left;}
-.company-profile h2{font-family:var(--font-display);font-size:var(--fs-h3,18px);font-weight:600;margin-bottom:10px;}
-.company-profile p{font-size:var(--fs-small);color:var(--text-dim);line-height:1.6;margin-top:8px;max-width:920px;}
-#what-we-do .company-profile{margin-top:0;}
-.footer-nap{font-style:normal;font-size:var(--fs-small);color:var(--text-faint);line-height:1.6;margin-top:10px;overflow-wrap:anywhere;}
-.footer-nap strong{color:#fff;font-weight:600;}
-.footer-nap a{color:inherit;}
+.company-card{text-align:left;}
+.company-card .about-meta p{margin-top:5px;}
+.company-card .about-meta p strong{font-weight:600;color:#fff;}
+#what-we-do .wwd-intro{max-width:880px;font-weight:400;color:var(--text,#fff);margin-bottom:22px;}
+.wwd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;text-align:left;}
+.wwd-grid .why-card h3{color:var(--cyan);}
+.wwd-grid .why-card p{font-size:var(--fs-small);color:var(--text-dim);line-height:1.6;}
+@media(max-width:900px){.wwd-grid{grid-template-columns:1fr;}}
+.footer-brand p{max-width:none;}
+@media(min-width:1001px){.footer-top{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;}}
+</style>
+<style id="v18">
+/* footer: four columns share one heading line, one text start and one text size */
+@media(min-width:1001px){
+.footer-top .footer-brand a.logo,.footer-top .footer-col h4{display:flex;align-items:center;height:20px;margin:0 0 14px;line-height:20px;}
+.footer-top .footer-brand p{margin:0;max-width:270px;font-size:var(--fs-small);line-height:1.9;}
+.footer-top .footer-col a,.footer-top .footer-col button.footer-link{line-height:1.9;margin-bottom:4px;}
+}
 </style>
 </head>
 <body>
@@ -1408,12 +1419,13 @@ html body .about-avatar .brand-logo{top:1.8px;}
   <!-- ══════════════ 2ND SS FIX: WORKFLOW ARCHITECTURE (WIDE, EQUAL, EDGE-ALIGNED) ══════════════ -->
   <section class="section-pad" id="what-we-do" aria-labelledby="wwd-title">
     <div class="section-wrap">
-      <div class="company-profile">
-        <h2 id="wwd-title">What We Do</h2>
-        <p>Aethelinc Systems is an MSME (Udyam) registered company in Ludhiana, Punjab. We provide AI business automation, software development and growth marketing for startups and SMEs in Punjab, across India and worldwide.</p>
-        <p>AI and automation: multilingual AI voice agents, chat assistants, WhatsApp automation, workflow automation, CRM pipelines, sales follow-up systems, GST-ready invoicing and payment automation.</p>
-        <p>Software development: business websites, e-commerce stores, client portals, web apps and AI-powered applications.</p>
-        <p>Growth marketing: lead generation, landing pages, Google Ads, Meta Ads, local SEO, Google Business Profile optimisation, GA4 tracking and Meta Conversions API tracking.</p>
+      <div class="section-label">About / What We Do</div>
+      <h2 class="section-title" id="wwd-title">About Aethelinc Systems</h2>
+      <p class="section-subtitle wwd-intro">Aethelinc Systems is an MSME (Udyam) registered company in Ludhiana, Punjab. We provide AI business automation, software development and growth marketing for startups and SMEs in Punjab, across India and worldwide.</p>
+      <div class="wwd-grid">
+        <div class="why-card"><h3>AI and automation:</h3><p>multilingual AI voice agents, chat assistants, WhatsApp automation, workflow automation, CRM pipelines, sales follow-up systems, GST-ready invoicing and payment automation.</p></div>
+        <div class="why-card"><h3>Software development:</h3><p>business websites, e-commerce stores, client portals, web apps and AI-powered applications.</p></div>
+        <div class="why-card"><h3>Growth marketing:</h3><p>lead generation, landing pages, Google Ads, Meta Ads, local SEO, Google Business Profile optimisation, GA4 tracking and Meta Conversions API tracking.</p></div>
       </div>
     </div>
   </section>
@@ -1738,21 +1750,17 @@ html body .about-avatar .brand-logo{top:1.8px;}
         <div class="why-card reveal"><span class="why-icon">&#129309;</span><h3>Fixed Pricing</h3><p>One-time build fee and optional flat retainer confirmed in writing upfront.</p></div>
       </div>
 
-      <div class="about-strip reveal" aria-label="Aethelinc Systems Information">
+      <div class="about-strip company-card reveal" aria-label="Aethelinc Systems Information">
         <div class="about-avatar"><img src="logo.png" alt="Aethelinc Systems logo" class="brand-logo" width="30" height="30" /></div>
         <div class="about-meta">
           <h3>Aethelinc Systems &mdash; Ludhiana, Punjab, India</h3>
-          <p>MSME (Udyam) Registered. Helping Indian and global businesses unify growth, attribution, and AI automation without agency bloat. Founder &amp; Systems Architect: <strong>Jugpreet Singh</strong> &mdash; <a href="https://www.linkedin.com/in/jugpreet-singh-bbb158413/" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);text-decoration:underline;">LinkedIn Profile</a></p>
+          <p>Aethelinc Systems is an MSME (Udyam) registered company in Ludhiana, Punjab. We provide AI business automation, software development and growth marketing for startups and SMEs in Punjab, across India and worldwide.</p>
+          <p><strong>AI and automation:</strong> multilingual AI voice agents, chat assistants, WhatsApp automation, workflow automation, CRM pipelines, sales follow-up systems, GST-ready invoicing and payment automation.</p>
+          <p><strong>Software development:</strong> business websites, e-commerce stores, client portals, web apps and AI-powered applications.</p>
+          <p><strong>Growth marketing:</strong> lead generation, landing pages, Google Ads, Meta Ads, local SEO, Google Business Profile optimisation, GA4 tracking and Meta Conversions API tracking.</p>
+          <p>Founder &amp; Systems Architect: <strong>Jugpreet Singh</strong> &mdash; <a href="https://www.linkedin.com/in/jugpreet-singh-bbb158413/" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);text-decoration:underline;">LinkedIn Profile</a></p>
         </div>
         <a href="#contact" class="btn btn-outline">Connect With Us</a>
-      </div>
-
-      <div class="company-profile">
-        <h2 id="about-title">About Aethelinc Systems</h2>
-        <p>Aethelinc Systems is an MSME (Udyam) registered company in Ludhiana, Punjab. We provide AI business automation, software development and growth marketing for startups and SMEs in Punjab, across India and worldwide.</p>
-        <p>AI and automation: multilingual AI voice agents, chat assistants, WhatsApp automation, workflow automation, CRM pipelines, sales follow-up systems, GST-ready invoicing and payment automation.</p>
-        <p>Software development: business websites, e-commerce stores, client portals, web apps and AI-powered applications.</p>
-        <p>Growth marketing: lead generation, landing pages, Google Ads, Meta Ads, local SEO, Google Business Profile optimisation, GA4 tracking and Meta Conversions API tracking.</p>
       </div>
     </div>
   </section>
@@ -1995,13 +2003,7 @@ html body .about-avatar .brand-logo{top:1.8px;}
         <img src="logo.png" alt="Aethelinc Systems" class="brand-logo" width="21" height="21" onerror="this.style.display='none'" />
         Aethelinc Systems
       </a>
-      <p>Aethelinc Systems is an MSME (Udyam) registered company in Ludhiana, Punjab providing AI business automation, software development and growth marketing for startups and SMEs in Punjab, across India and worldwide.</p>
-      <address class="footer-nap">
-        <strong>Aethelinc Systems (MSME Udyam Registered)</strong><br />
-        Ludhiana, Punjab, India<br />
-        Phone: <a href="tel:+919115112824">+91 91151 12824</a><br />
-        Email: <a href="mailto:aethelincsystems@gmail.com">aethelincsystems@gmail.com</a>
-      </address>
+      <p>Govt of India MSME (Udyam) registered business providing AI business automation, software development and growth marketing services worldwide.</p>
     </div>
     <div class="footer-col">
       <h4>Solutions</h4>
@@ -2009,6 +2011,7 @@ html body .about-avatar .brand-logo{top:1.8px;}
       <a href="#pillar-2">Paid Media &amp; Analytics</a>
       <a href="#pillar-3">CRM &amp; RevOps</a>
       <a href="#workflows">AI Workflows</a>
+      <a href="#solutions">Websites &amp; Apps</a>
     </div>
     <div class="footer-col">
       <h4>Company</h4>
@@ -2016,6 +2019,7 @@ html body .about-avatar .brand-logo{top:1.8px;}
       <a href="#case-blueprints">Case Blueprints</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
+      <a href="#contact">Contact Us</a>
     </div>
     <div class="footer-col">
       <h4>Payments &amp; Legal</h4>
@@ -2529,8 +2533,10 @@ const techStack = [
   { name:'GA4 & Consent Mode v2', isNew:true },
   { name:'Multi-LLM Engine (Claude, GPT & Gemini)', isNew:true },
   { name:'RAG + Vector Knowledge', isNew:true },
-  { name:'Voice AI & REST Webhooks', isNew:true },
-  { name:'Razorpay & 24/7 Monitoring', isNew:false }
+  { name:'Voice AI', isNew:true },
+  { name:'REST APIs & Webhooks', isNew:false },
+  { name:'Razorpay Payments', isNew:false },
+  { name:'Uptime Monitoring', isNew:false }
 ];
 document.getElementById('techGrid').innerHTML = techStack.map(t =>
   `<div class="tech-badge${t.isNew ? ' new' : ''}">${techLogoHtml(t.name)}<span>${t.name}</span></div>`
