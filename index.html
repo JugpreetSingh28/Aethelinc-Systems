@@ -472,7 +472,7 @@
 }
 </script>
 
-<!-- Consent Mode v2 Default & Consent-Gated Analytics Hook -->
+<!-- Consent Mode default (all optional storage denied) and consent-gated loaders -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){ dataLayer.push(arguments); }
@@ -483,30 +483,21 @@
     analytics_storage: 'denied',
     wait_for_update: 500
   });
-  gtag('js', new Date());
-
-  window.__AETHEL_ANALYTICS_LOADED__ = false;
-  window.loadConsentedAnalytics = function () {
-    if (window.__AETHEL_ANALYTICS_LOADED__) return;
-    window.__AETHEL_ANALYTICS_LOADED__ = true;
-
-    gtag('consent', 'update', {
-      ad_storage: 'granted',
-      ad_user_data: 'granted',
-      ad_personalization: 'granted',
-      analytics_storage: 'granted'
-    });
-
+  window.__AETHEL_LOADED__ = { gtm: false, meta: false };
+  window.loadGoogleTagManager = function () {
+    if (window.__AETHEL_LOADED__.gtm) return;
+    window.__AETHEL_LOADED__.gtm = true;
+    gtag('js', new Date());
     (function(w,d,s,l,i){
       w[l]=w[l]||[]; w[l].push({'gtm.start': new Date().getTime(), event:'gtm.js'});
       var f=d.getElementsByTagName(s)[0], j=d.createElement(s), dl=l!='dataLayer'?'&l='+l:'';
       j.async=true; j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
       f.parentNode.insertBefore(j,f);
     })(window,document,'script','dataLayer','GTM-N7ZHDGJZ');
-
-    // Uncomment once GA4 Measurement ID is ready:
-    // gtag('config', 'G-XXXXXXXXXX');
-
+  };
+  window.loadMetaPixel = function () {
+    if (window.__AETHEL_LOADED__.meta) return;
+    window.__AETHEL_LOADED__.meta = true;
     !function(f,b,e,v,n,t,s)
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -1148,7 +1139,7 @@ body{font-size:var(--fs-body);line-height:1.6;}
 .about-meta h3{font-size:16px;}.about-meta p{font-size:var(--fs-small);}
 .modal-title{font-size:20px;font-weight:700;}.modal-subtitle{font-size:var(--fs-body);}.modal-tag{font-size:var(--fs-micro);}
 .modal-btn{font-size:var(--fs-small);padding:10px 16px;}.d-card h2{font-size:26px;}.d-crumb{font-size:var(--fs-small);}
-.credentials{padding:14px 22px;}.cred-item,.cred-item span,.cred-sep{font-size:var(--fs-micro);}
+.cred-item,.cred-item span,.cred-sep{font-size:var(--fs-micro);}
 footer{padding:36px 28px 20px;}.footer-brand p{font-size:var(--fs-small);max-width:300px;}
 .footer-col h4{font-size:var(--fs-micro);margin-bottom:12px;}.footer-col a,.footer-col button.footer-link{font-size:var(--fs-small);margin-bottom:8px;}
 .footer-bottom p,.footer-legal-links button{font-size:var(--fs-micro);}
@@ -1350,6 +1341,98 @@ html body .about-avatar .brand-logo{top:1.8px;}
 .wwd-links div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
 .wwd-links a{font-size:13px;color:var(--text-dim);text-decoration:none;border:1px solid var(--border-hi);border-radius:8px;padding:7px 12px;background:var(--surface);}
 .wwd-links a:hover{color:#fff;border-color:var(--violet-hi);}
+</style>
+<style id="v11">
+/* Footer: four equal columns, five rows each */
+footer .footer-top{grid-template-columns:1.3fr 1fr 1fr 1fr!important;gap:32px!important;align-items:start!important;}
+footer .footer-top .footer-brand a.logo,footer .footer-top .footer-col h4{display:flex!important;align-items:center;height:24px!important;line-height:24px!important;margin:0 0 12px!important;}
+footer .footer-top .footer-brand{display:flex;flex-direction:column;min-height:166px;}
+footer .footer-top .footer-brand p{margin:0!important;max-width:340px!important;font-size:13px!important;line-height:26px!important;}
+footer .footer-contact{margin-top:auto;display:flex;flex-direction:column;}
+footer .footer-contact a{font-size:13px;line-height:26px;color:var(--text-faint);text-decoration:none;}
+footer .footer-contact a:hover{color:#fff;}
+footer .footer-top .footer-col a,footer .footer-top .footer-col button.footer-link{display:block!important;height:26px;line-height:26px!important;margin:0!important;padding:0;white-space:nowrap;font-size:13px!important;}
+.footer-legal-links{gap:6px 18px!important;}
+.credentials-inner{gap:4px 12px;}
+/* Company overview: 3 + 3 cards */
+@container (min-width:921px){.why-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;}}
+.why-grid .why-card{height:100%;}
+.wwd-links a[data-missing="1"]{border-style:dashed;}
+@media (max-width:1400px) and (min-width:961px){
+  footer .footer-top{grid-template-columns:repeat(3,minmax(0,1fr))!important;}
+  footer .footer-top .footer-brand{grid-column:1 / -1;min-height:0!important;}
+  footer .footer-top .footer-brand p{max-width:640px!important;}
+  footer .footer-contact{flex-direction:row;gap:22px;margin-top:6px;}
+}
+@media (max-width:960px){
+  footer .footer-top .footer-brand{grid-column:1 / -1;min-height:0!important;}
+  footer .footer-contact{flex-direction:row;flex-wrap:wrap;gap:6px 22px;margin-top:6px;}
+}
+@media (max-width:960px){footer .footer-top{grid-template-columns:1fr 1fr!important;gap:18px 24px!important;}}
+@media (max-width:720px){
+  footer .footer-top{grid-template-columns:1fr!important;}
+  footer .footer-top .footer-col a,footer .footer-top .footer-col button.footer-link{white-space:normal;height:auto!important;min-height:26px;}
+}
+</style>
+<style id="v12">
+/* Footer: single brand block above three aligned link columns */
+footer .footer-top{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:26px 32px!important;align-items:start!important;}
+footer .footer-top .footer-brand{grid-column:1 / -1;min-height:0!important;display:block!important;background:linear-gradient(135deg,rgba(37,99,235,0.20),rgba(45,212,238,0.07));border:1px solid rgba(96,165,250,0.35);border-radius:14px;padding:22px 26px;}
+footer .brand-name{display:inline-flex;align-items:center;gap:10px;color:#fff!important;font-family:var(--font-display);font-weight:800;font-size:20px;line-height:1.2;text-decoration:none;}
+footer .brand-name span{color:#fff;font-weight:800;}
+footer .brand-tagline{margin-top:8px;font-size:14px;color:#bfdbfe;font-weight:500;line-height:1.5;}
+footer .footer-top .footer-brand p{margin:8px 0 0!important;max-width:720px!important;font-size:14px!important;line-height:1.6!important;color:var(--text-dim)!important;}
+footer .footer-contact{margin-top:12px!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:6px 14px!important;align-items:center;color:var(--text-faint);}
+footer .footer-contact a{font-size:14px;color:#e2e8f0;text-decoration:none;line-height:1.6;}
+footer .footer-contact a:hover{color:#fff;text-decoration:underline;}
+@media (max-width:960px){footer .footer-top{grid-template-columns:1fr 1fr!important;}}
+@media (max-width:720px){footer .footer-top{grid-template-columns:1fr!important;}footer .footer-top .footer-brand{padding:18px;}}
+/* Cookie banner */
+.consent-banner{left:16px!important;right:auto!important;bottom:16px!important;margin:0!important;width:min(560px,calc(100vw - 32px));max-width:560px!important;max-height:calc(100vh - 32px);overflow:auto;padding:16px 18px!important;border-radius:12px!important;}
+.consent-banner.show{display:block!important;}
+.consent-banner .cb-title{font-family:var(--font-display);font-size:15px;font-weight:700;color:#fff;margin:0 0 8px;}
+.consent-banner p{font-size:12.5px!important;line-height:1.55!important;color:#cbd5e1;margin:0 0 8px;min-width:0!important;}
+.consent-banner .cb-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;}
+html body aside.consent-banner button.cb-btn{--fill:#262648;--rim:#6a6aa0;--fill-h:#36366a;--rim-h:#a9a0ff;font:600 12.5px var(--font-body,'DM Sans',sans-serif);padding:10px 8px;border-radius:8px;border:1px solid var(--border-hi);background:#1a1a30;color:#fff;cursor:pointer;min-height:40px;}
+.consent-banner .cb-btn:hover,.consent-banner .cb-btn:focus-visible{background:#26264a;outline:2px solid var(--cyan);outline-offset:2px;}
+.consent-banner .cb-panel{margin:10px 0 0;padding:10px 12px;border:1px solid var(--border-hi);border-radius:8px;background:rgba(124,106,247,0.06);}
+.consent-banner .cb-panel[hidden]{display:none;}
+.consent-banner .cb-row{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:#cbd5e1;line-height:1.5;padding:6px 0;cursor:pointer;}
+.consent-banner .cb-row strong{display:block;color:#fff;font-weight:600;}
+.consent-banner .cb-row input{width:18px;height:18px;min-width:18px;margin-top:2px;accent-color:#2563eb;appearance:auto;-webkit-appearance:checkbox;}
+.consent-banner .cb-panel .cb-btn{width:100%;margin-top:6px;}
+.consent-banner .cb-links{margin:10px 0 0;font-size:12px!important;}
+.consent-banner .cb-links button{background:none;border:none;color:var(--cyan);text-decoration:underline;cursor:pointer;font:inherit;padding:0;}
+@media (max-width:560px){.consent-banner{bottom:64px!important;}.consent-banner .cb-actions{grid-template-columns:1fr;}}
+</style>
+<style id="v13">
+/* Footer band: edge to edge, same colour top and bottom lines */
+footer{--fx:28px;padding:0 var(--fx) 20px!important;}
+@media (max-width:720px){footer{--fx:14px;}}
+footer .footer-band{margin:0 calc(var(--fx) * -1) 28px;border-top:2px solid #3b82f6;border-bottom:2px solid #3b82f6;border-radius:0;background:linear-gradient(90deg,rgba(37,99,235,0.22),rgba(45,212,238,0.08));}
+footer .fb-inner{max-width:1460px;margin:0 auto;padding:22px var(--fx);}
+footer .footer-band .brand-name{display:inline-flex;align-items:center;gap:10px;color:#fff!important;font-family:var(--font-display);font-weight:800;font-size:20px;line-height:1.2;text-decoration:none;}
+footer .footer-band .brand-name span{color:#fff;font-weight:800;}
+footer .footer-band .brand-tagline{margin-top:8px;font-size:14px;color:#bfdbfe;font-weight:500;line-height:1.5;}
+footer .footer-band p{margin:8px 0 0;max-width:720px;font-size:14px;line-height:1.6;color:var(--text-dim);}
+footer .footer-band .footer-contact{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;color:var(--text-faint);}
+footer .footer-band .footer-contact a{font-size:14px;color:#e2e8f0;text-decoration:none;line-height:1.6;}
+footer .footer-band .footer-contact a:hover{color:#fff;text-decoration:underline;}
+/* Cookie banner: wide, low bar along the bottom */
+html body aside.consent-banner{left:0!important;right:0!important;bottom:0!important;width:100%!important;max-width:none!important;margin:0!important;border-radius:0!important;border:0!important;border-top:1px solid var(--border-hi)!important;padding:12px 24px!important;max-height:70vh;overflow:auto;box-shadow:0 -10px 40px -10px rgba(0,0,0,.7);}
+html body aside.consent-banner.show{display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:28px;row-gap:6px;align-items:center;max-width:none;}
+.consent-banner .cb-text{grid-column:1;}
+.consent-banner .cb-text .cb-title{margin:0 0 4px;font-size:14px;}
+.consent-banner .cb-text p{margin:0 0 4px;font-size:12px!important;line-height:1.45!important;}
+.consent-banner .cb-side{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:6px;min-width:470px;}
+.consent-banner .cb-side .cb-actions{margin:0;}
+.consent-banner .cb-side .cb-links{margin:0!important;text-align:right;}
+.consent-banner .cb-panel{grid-column:1 / -1;grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 16px;align-items:start;margin:6px 0 0;}
+.consent-banner .cb-panel[hidden]{display:none;}
+.consent-banner .cb-panel .cb-btn{grid-column:1 / -1;width:auto;justify-self:end;min-width:200px;margin:0;}
+@media (min-width:961px){html body aside.consent-banner{left:var(--sw)!important;width:auto!important;}}
+@media (max-width:1100px){html body aside.consent-banner.show{grid-template-columns:1fr;}.consent-banner .cb-side{grid-column:1;grid-row:auto;min-width:0;}.consent-banner .cb-side .cb-links{text-align:left;}.consent-banner .cb-panel{grid-row:auto;grid-template-columns:1fr;}}
+@media (max-width:560px){html body aside.consent-banner{bottom:0!important;padding:10px 14px!important;}.consent-banner .cb-side .cb-actions{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
@@ -1963,7 +2046,7 @@ html body .about-avatar .brand-logo{top:1.8px;}
           <h3>Pay Via UPI</h3>
           <p>Scan the QR code or copy our UPI ID directly from any UPI app.</p>
           <div class="upi-box">
-            <div id="upiQr" aria-label="UPI QR Code for aethelincsystems@uboi"></div>
+            <div id="upiQr" aria-label="UPI QR Code for aethelincsystems@uboi"><svg width="86" height="86" role="img" aria-label="UPI QR code" xmlns="http://www.w3.org/2000/svg" width="41" height="41" class="segno"><path fill="#fff" d="M0 0h41v41h-41z"/><path class="qrline" stroke="#0a0a12" d="M2 2.5h7m1 0h1m1 0h1m2 0h2m1 0h4m2 0h1m1 0h5m1 0h7m-37 1h1m5 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m3 0h1m4 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m6 0h1m2 0h6m1 0h1m6 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m2 0h1m3 0h5m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h1m2 0h1m2 0h3m1 0h4m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h2m1 0h2m3 0h1m1 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m3 0h8m1 0h2m2 0h2m-28 1h1m3 0h1m1 0h3m1 0h3m5 0h1m3 0h3m4 0h5m2 0h1m-33 1h2m1 0h5m1 0h2m1 0h1m2 0h2m6 0h1m1 0h1m2 0h1m1 0h1m-35 1h1m4 0h4m1 0h1m1 0h2m2 0h1m1 0h1m1 0h2m5 0h1m1 0h4m1 0h1m-31 1h1m2 0h4m1 0h3m2 0h1m3 0h2m1 0h1m3 0h1m5 0h2m-35 1h2m2 0h8m2 0h1m1 0h1m1 0h5m6 0h1m3 0h1m1 0h1m-37 1h3m1 0h1m3 0h3m1 0h2m1 0h3m5 0h1m1 0h5m2 0h1m1 0h1m-34 1h1m1 0h2m1 0h2m3 0h3m1 0h2m1 0h1m2 0h4m1 0h2m1 0h3m2 0h1m-34 1h1m5 0h1m1 0h1m2 0h1m2 0h1m3 0h1m1 0h1m4 0h3m4 0h3m-34 1h2m1 0h2m5 0h2m2 0h1m2 0h2m3 0h1m1 0h1m1 0h3m1 0h4m-36 1h1m2 0h1m1 0h1m1 0h1m3 0h3m4 0h2m2 0h1m1 0h2m1 0h3m2 0h4m-33 1h1m1 0h2m1 0h1m3 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m2 0h1m2 0h1m-34 1h1m1 0h1m1 0h1m4 0h1m1 0h2m1 0h4m1 0h3m1 0h1m2 0h2m2 0h1m3 0h1m-33 1h5m1 0h1m1 0h1m2 0h1m2 0h2m2 0h3m4 0h1m1 0h3m2 0h3m-36 1h5m2 0h3m4 0h2m1 0h1m2 0h1m1 0h1m2 0h4m2 0h1m1 0h1m-35 1h3m1 0h1m1 0h1m3 0h2m1 0h1m1 0h1m1 0h1m2 0h1m2 0h2m1 0h2m1 0h1m3 0h1m-34 1h5m2 0h9m1 0h2m1 0h1m1 0h1m3 0h2m2 0h1m2 0h2m-34 1h2m1 0h1m1 0h1m1 0h6m4 0h2m2 0h1m1 0h2m1 0h1m1 0h2m3 0h3m-37 1h1m2 0h2m2 0h2m7 0h2m1 0h3m2 0h1m1 0h4m1 0h2m2 0h1m-34 1h1m2 0h2m1 0h2m2 0h1m3 0h1m1 0h1m1 0h2m1 0h1m2 0h2m1 0h1m2 0h1m-31 1h2m1 0h1m2 0h1m2 0h2m1 0h1m2 0h1m3 0h1m5 0h1m1 0h1m3 0h3m-36 1h2m2 0h1m1 0h1m1 0h1m1 0h6m1 0h3m1 0h2m1 0h1m3 0h5m1 0h1m1 0h1m-29 1h1m4 0h1m1 0h3m4 0h2m2 0h3m3 0h3m-35 1h7m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m2 0h3m4 0h1m1 0h1m1 0h1m-33 1h1m5 0h1m2 0h2m1 0h1m1 0h3m4 0h1m2 0h1m1 0h3m3 0h4m-36 1h1m1 0h3m1 0h1m1 0h4m1 0h2m1 0h1m2 0h2m2 0h1m1 0h1m2 0h5m1 0h1m-35 1h1m1 0h3m1 0h1m2 0h1m1 0h3m3 0h3m2 0h1m3 0h2m1 0h2m2 0h1m2 0h1m-37 1h1m1 0h3m1 0h1m3 0h4m1 0h1m1 0h3m2 0h2m3 0h5m2 0h1m-35 1h1m5 0h1m2 0h2m2 0h1m1 0h7m2 0h1m1 0h2m3 0h5m-36 1h7m1 0h1m2 0h1m1 0h1m6 0h1m1 0h3m2 0h1m2 0h1m2 0h4"/></svg></div>
             <div class="upi-id-row">
               <div class="upi-id-label">UPI ID</div>
               <div class="upi-id-value">aethelincsystems@uboi</div>
@@ -2081,26 +2164,20 @@ html body .about-avatar .brand-logo{top:1.8px;}
 </main>
 
 <!-- ══════════════ 7TH SS FIX: CREDENTIALS STRIP (SMALL GENUINE SIZE) ══════════════ -->
-<div class="credentials">
-  <div class="credentials-inner">
-    <div class="cred-item"><span>Aethelinc Systems</span></div>
-    <div class="cred-sep">&bull;</div>
-    <div class="cred-item">Udyam-Registered MSME Business</div>
-    <div class="cred-sep">&bull;</div>
-    <div class="cred-item">Ludhiana, Punjab, India</div>
-  </div>
-</div>
-
+<!-- ══════════════ 7TH SS FIX: CREDENTIALS STRIP (SMALL GENUINE SIZE) ══════════════ -->
 <!-- ══════════════ 7TH SS FIX: FOOTER (SMALL GENUINE SIZE BOTH LEFT & RIGHT BOTTOM) ══════════════ -->
 <footer>
-  <div class="footer-top">
-    <div class="footer-brand">
-      <a class="logo" href="#hero" style="font-size:13.2px;">
-        <img src="logo.png" alt="Aethelinc Systems" class="brand-logo" width="21" height="21" onerror="this.style.display='none'" />
-        Aethelinc Systems
+  <div class="footer-band"><div class="fb-inner">
+      <a class="brand-name" href="#hero">
+        <img src="logo.png" alt="" class="brand-logo" width="28" height="28" onerror="this.style.display='none'" />
+        <span>Aethelinc Systems</span>
       </a>
-      <p>Udyam-registered MSME business providing AI business automation, software development and growth marketing services worldwide.</p>
-    </div>
+      <div class="brand-tagline">Udyam-Registered MSME Business &bull; Ludhiana, Punjab &bull; India &amp; Worldwide</div>
+      <p>AI business automation, software development, and growth marketing systems for global businesses.</p>
+      <div class="footer-contact"><a href="tel:+919115112824">+91 91151 12824</a><span aria-hidden="true">&bull;</span><a href="mailto:aethelincsystems@gmail.com">aethelincsystems@gmail.com</a></div>
+    </div></div>
+  
+  <div class="footer-top">
     <div class="footer-col">
       <h4>Solutions</h4>
       <a href="#pillar-1">Marketing &amp; Funnels</a>
@@ -2120,24 +2197,18 @@ html body .about-avatar .brand-logo{top:1.8px;}
     <div class="footer-col">
       <h4>Payments &amp; Legal</h4>
       <a href="#payments">Payment Options</a>
-      <a href="https://razorpay.me/@aethelincsystems" target="_blank" rel="noopener noreferrer">Razorpay Link</a>
-      <button type="button" class="footer-link" onclick="openLegalModal('privacy')">Privacy Policy (DPDP)</button>
+      <button type="button" class="footer-link" onclick="openLegalModal('privacy')">Privacy Policy</button>
       <button type="button" class="footer-link" onclick="openLegalModal('terms')">Terms of Service</button>
       <button type="button" class="footer-link" onclick="openLegalModal('refund')">Refund &amp; Cancellation</button>
       <button type="button" class="footer-link" onclick="openLegalModal('cookies')">Cookie Policy</button>
-      <button type="button" class="footer-link" onclick="openLegalModal('ai')">AI Disclaimer &amp; Use</button>
-      <button type="button" class="footer-link" onclick="openLegalModal('dpa')">Data Processing Terms</button>
-      <button type="button" class="footer-link" onclick="openLegalModal('sla')">Support &amp; Service Levels</button>
     </div>
   </div>
   <div class="footer-bottom">
     <p>&copy; <span id="yr">2026</span> Aethelinc Systems (AI Automation &amp; Growth Marketing). All rights reserved</p>
     <div class="footer-legal-links">
-      <button type="button" onclick="openLegalModal('privacy')">Privacy</button>
-      <button type="button" onclick="openLegalModal('terms')">Terms</button>
-      <button type="button" onclick="openLegalModal('refund')">Refund Policy</button>
-      <button type="button" onclick="openLegalModal('cookies')">Cookies</button>
-      <button type="button" onclick="openLegalModal('ai')">AI Use</button>
+      <button type="button" onclick="openLegalModal('ai')">AI Disclaimer &amp; Use</button>
+      <button type="button" onclick="openLegalModal('dpa')">Data Processing Terms</button>
+      <button type="button" onclick="openLegalModal('sla')">Support &amp; Service Levels</button>
       <button type="button" onclick="openConsentBanner()">Cookie Preferences</button>
     </div>
   </div>
@@ -2199,11 +2270,25 @@ html body .about-avatar .brand-logo{top:1.8px;}
 </div>
 
 <!-- ══════════════ CONSENT MODE V2 BANNER ══════════════ -->
-<aside class="consent-banner" id="consentBanner" aria-label="Analytics cookie preferences">
-  <p>Essential storage supports core site functions. Optional analytics and advertising measurement remain off unless you choose to enable them. You can change your choice anytime using Cookie Preferences. <button type="button" onclick="openLegalModal('privacy')">Privacy Notice</button></p>
-  <div class="cb-actions">
-    <button type="button" class="cb-btn deny" id="consentDenyBtn">Reject optional</button>
-    <button type="button" class="cb-btn accept" id="consentAcceptBtn">Accept analytics &amp; ads</button>
+<aside class="consent-banner" id="consentBanner" role="dialog" aria-modal="false" aria-labelledby="cbTitle">
+  <div class="cb-text">
+    <h2 class="cb-title" id="cbTitle">Cookie Preferences</h2>
+    <p>We use essential cookies and similar technologies to keep this website secure and make its core features work. With your permission, we may also use analytics cookies to understand website traffic and advertising measurement technologies to evaluate marketing performance.</p>
+    <p>You can accept or reject optional technologies, or customise your preferences. Optional technologies will remain disabled unless you choose to enable them. You can change or withdraw your consent at any time through Cookie Preferences.</p>
+  </div>
+  <div class="cb-side">
+    <div class="cb-actions">
+      <button type="button" class="cb-btn" id="cbReject">Reject Optional</button>
+      <button type="button" class="cb-btn" id="cbPrefs" aria-expanded="false" aria-controls="cbPanel">Cookie Preferences</button>
+      <button type="button" class="cb-btn" id="cbAccept">Accept All</button>
+    </div>
+    <p class="cb-links"><button type="button" onclick="openLegalModal('privacy')">Privacy Policy</button> <span aria-hidden="true">&bull;</span> <button type="button" onclick="openLegalModal('cookies')">Cookie Policy</button></p>
+  </div>
+  <div class="cb-panel" id="cbPanel" hidden>
+    <label class="cb-row"><input type="checkbox" checked disabled /><span><strong>Essential</strong> Always active. Keeps the site working and remembers your cookie choice in this browser.</span></label>
+    <label class="cb-row"><input type="checkbox" id="cbAnalytics" /><span><strong>Analytics</strong> Loads Google Tag Manager to help us understand website traffic. What is collected depends on the tags configured in our container.</span></label>
+    <label class="cb-row"><input type="checkbox" id="cbAds" /><span><strong>Advertising measurement</strong> Loads the Meta Pixel and allows advertising signals to evaluate marketing performance.</span></label>
+    <button type="button" class="cb-btn" id="cbSave">Save preferences</button>
   </div>
 </aside>
 
@@ -2214,8 +2299,7 @@ html body .about-avatar .brand-logo{top:1.8px;}
   <a href="#contact" class="hot">Free Audit</a>
 </nav>
 
-<!-- Deferred QR Code library -->
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
 
 <script>
 /* ══════ CONFIGURATION (NO SECRETS) ══════ */
@@ -2753,6 +2837,7 @@ function toggleFaq(i, btn){
 }
 
 /* ══════ LEGAL MODALS (DPDP + RAZORPAY COMPLIANCE) ══════ */
+const SVC_PAGES = {"whatsapp-automation-ludhiana": {"kw": "WhatsApp Automation in Ludhiana", "intro": "Aethelinc Systems builds WhatsApp Business automation for businesses in Ludhiana and across Punjab. Customers get instant answers, order updates and booking help on the app they already use, and your team steps in only when a chat needs a person.", "h2a": "What we set up", "list": ["Auto-answer product, pricing and FAQ queries", "Send order, dispatch and delivery notifications", "Run opt-in broadcasts with Meta templates", "Book or reschedule slots inside chat", "Escalate complex chats to your team with full context"], "para": "We use the WhatsApp Cloud API. Messages are sent only to people who have agreed to hear from you, and every automation has a clear hand-off to a person. We can also connect WhatsApp to your CRM so each chat becomes a tracked lead, and to billing so payment links go out automatically.", "faqs": [["Who pays the WhatsApp message charges?", "Meta sets message charges for the WhatsApp Business Platform, and they are billed to your business directly. They are not part of our fee."], ["How long does setup take?", "A working demo is typically ready 48–72 hours after we confirm requirements. Going live can take longer when WhatsApp Business approvals are needed. Timelines are confirmed in your written proposal."], ["Can customers talk to a person?", "Yes. Complex chats are handed to your staff with the conversation history."]], "related": ["crm-sales-follow-up-automation-ludhiana", "ai-chatbot-for-clinics", "ai-voice-agents-hindi-punjabi-english"]}, "ai-voice-agents-hindi-punjabi-english": {"kw": "AI Voice Agents in Hindi, Punjabi and English", "intro": "Aethelinc Systems builds AI voice agents that answer inbound calls and place opt-in outbound calls in Hindi, Punjabi and English. Each call can be summarised and saved to your CRM so your team knows what to do next.", "h2a": "What a voice agent can do", "list": ["Answer inbound calls with low-latency AI", "Run opt-in payment and booking reminders", "Sync transcripts and summaries to your CRM", "Transfer urgent callers cleanly to your staff", "Support Hindi, Punjabi and English"], "para": "Voice agents are most useful for repeat questions, appointment bookings and reminders. Calls can be passed to a person at any point. You must have the right consent before calling or recording people, and our AI Disclaimer & Acceptable Use Policy explains your responsibilities.", "faqs": [["Does it replace my staff?", "No. It handles routine calls and hands anything urgent or complex to your team."], ["Which languages are supported?", "Hindi, Punjabi and English."], ["Are calls recorded?", "Only if you choose that and have the consent the law requires. We set this up with you in the proposal."]], "related": ["whatsapp-automation-ludhiana", "ai-chatbot-for-clinics", "crm-sales-follow-up-automation-ludhiana"]}, "ai-chatbot-for-clinics": {"kw": "AI Chatbot for Clinics", "intro": "Aethelinc Systems builds booking and enquiry automation for clinics. Patients can book on WhatsApp, get reminders before a visit and receive approved reports securely, while front-desk staff spend less time on repeat calls.", "h2a": "What we set up for clinics", "list": ["Self-service booking on WhatsApp", "24-hr and 2-hr visit reminders", "Pre-visit intake with DPDP consent", "Deliver approved reports securely", "Send morning doctor schedules"], "para": "The chatbot answers common questions from documents you approve, such as timings, services and fees you choose to publish. It does not give medical advice or diagnose, and anything clinical is passed to your staff. Patient data is handled under our Privacy Policy and the consent you collect.", "faqs": [["Does the chatbot give medical advice?", "No. It shares only the information you approve and passes clinical questions to your team."], ["Can it work in Hindi and Punjabi?", "Yes. Our conversational AI supports Hindi, Punjabi and English."], ["Is patient data safe?", "We use encrypted HTTPS, role-based access control and activity logs. Please read our Privacy Policy for details."]], "related": ["whatsapp-automation-ludhiana", "ai-voice-agents-hindi-punjabi-english", "local-seo-google-business-profile-ludhiana"]}, "website-designer-ludhiana": {"kw": "Website Designer in Ludhiana", "intro": "Aethelinc Systems designs and builds business websites for companies in Ludhiana and across Punjab. Each site is mobile-friendly and made to bring in enquiries, not just to look good.", "h2a": "What a business website includes", "list": ["Page design and content structure", "Mobile-friendly build", "Enquiry form and WhatsApp button", "Basic SEO setup", "Analytics with consent"], "para": "We can also add landing pages for ad campaigns, connect your enquiry form to a CRM, and set up Google Business Profile optimisation so local customers can find you. Scope, timeline and price are confirmed in writing after your free audit.", "faqs": [["Do you build online stores too?", "Yes. See our e-commerce website development page."], ["Will my site work on phones?", "Yes. Every build is mobile-friendly."], ["How is the price decided?", "Scope and price are confirmed in writing after a free audit."]], "related": ["ecommerce-website-development-ludhiana", "local-seo-google-business-profile-ludhiana", "web-app-client-portal-development-punjab"]}, "ecommerce-website-development-ludhiana": {"kw": "E-commerce Website Development in Ludhiana", "intro": "Aethelinc Systems builds e-commerce stores for businesses that want to sell online. Customers browse a catalogue, pay through Razorpay and get order updates, while you see orders in one place.", "h2a": "What an online store includes", "list": ["Product catalogue", "Cart and checkout", "Razorpay payments", "Order updates", "Cart recovery messages"], "para": "We can connect your store to inventory and order alerts, dispatch updates, invoice workflows with applicable tax fields and Meta Conversions API tracking so ad results are measured more accurately. Scope, timeline and price are confirmed in writing after your free audit.", "faqs": [["Which payment gateway do you use?", "Razorpay, which supports cards, UPI, netbanking and wallets."], ["Can you send order updates on WhatsApp?", "Yes, through our WhatsApp automation service."], ["Do you guarantee sales?", "No. We build and measure the system; we do not guarantee sales or revenue."]], "related": ["website-designer-ludhiana", "whatsapp-automation-ludhiana", "google-ads-meta-ads-ludhiana"]}, "crm-sales-follow-up-automation-ludhiana": {"kw": "CRM and Sales Follow-Up Automation in Ludhiana", "intro": "Aethelinc Systems sets up CRM pipelines and follow-up systems so every enquiry is tracked and answered quickly. Leads from your website, WhatsApp, ads and social media land in one place, and your team sees what to do next.", "h2a": "What we set up", "list": ["Sync web, chat, WhatsApp and social leads instantly", "Trigger immediate WhatsApp or email replies", "Alert sales reps with full lead context", "Score leads so the best enquiries come first", "Run Day 1, 3 and 7 follow-up messages", "Send renewal and reactivation reminders"], "para": "We connect with tools such as Zoho, HubSpot and Google Sheets where their APIs allow. Your team keeps the tools it already knows, and you keep ownership of your data and accounts.", "faqs": [["Can you work with the CRM I already use?", "Where the CRM offers an API or webhooks, yes. We confirm this during the free audit."], ["Will leads still be followed up outside office hours?", "Automatic replies and reminders can run at any time. Staff reply during your working hours."], ["Who owns the data?", "You do. Clients retain ownership of business data, domains, CRM records and ad accounts."]], "related": ["whatsapp-automation-ludhiana", "gst-invoicing-payment-automation", "google-ads-meta-ads-ludhiana"]}, "google-ads-meta-ads-ludhiana": {"kw": "Google Ads and Meta Ads Management in Ludhiana", "intro": "Aethelinc Systems plans Google Ads and Meta Ads campaigns and sets up the tracking that shows which ads bring real enquiries. We focus on measuring what each lead costs, not just clicks.", "h2a": "What we cover", "list": ["Meta and Google Ads strategy", "Cost per lead, customer acquisition cost and ROAS tracking", "GA4 and Consent Mode v2 setup", "Server-side tracking with Meta Conversions API", "Sending qualified-lead results back to ad platforms"], "para": "Ad spend is paid directly by you to Google or Meta and is not part of our fee. We do not guarantee specific ROAS, cost per lead or revenue, because results depend on your market, offer and budget.", "faqs": [["Is ad spend included in your fee?", "No. You pay Google or Meta directly."], ["Do you guarantee results?", "No. We do not promise guaranteed ROAS, CPL or revenue."], ["What is Conversions API?", "It sends conversion events from your server to Meta, alongside the browser pixel, so ad measurement is more complete. We match events using event IDs to avoid double counting."]], "related": ["local-seo-google-business-profile-ludhiana", "crm-sales-follow-up-automation-ludhiana", "website-designer-ludhiana"]}, "local-seo-google-business-profile-ludhiana": {"kw": "Local SEO and Google Business Profile Optimisation in Ludhiana", "intro": "Aethelinc Systems helps local businesses in Ludhiana and Punjab get found on Google Search and Maps. We tune your Google Business Profile, keep your business details consistent and set up simple ways to collect genuine reviews.", "h2a": "What we cover", "list": ["Google Business Profile setup and optimisation", "Consistent business name, address and phone details", "Review request flows for real customers", "Landing pages written for local searches", "Content structured so AI search tools can understand your business"], "para": "Nobody can guarantee a top position on Google. Google says local results depend mainly on relevance, distance and prominence, and that you cannot pay for a better local ranking. We improve the parts you control and measure the results.", "faqs": [["Can you guarantee first position?", "No. Google does not allow paying for local ranking, and we do not promise rankings."], ["How long does it take?", "Profile changes can be reviewed in minutes or take longer. Search visibility builds over time."], ["Do you create fake reviews?", "Never. We only help you ask real customers for reviews."]], "related": ["google-ads-meta-ads-ludhiana", "website-designer-ludhiana", "ai-chatbot-for-clinics"]}, "web-app-client-portal-development-punjab": {"kw": "Web App and Client Portal Development in Punjab", "intro": "Aethelinc Systems builds custom web apps and client portals for teams and customers. You get secure logins, dashboards and records in one place, with AI features only where they genuinely help.", "h2a": "What a web app or portal includes", "list": ["User logins and roles", "Dashboards", "Records and documents", "Database with access rules", "Payment or CRM links", "AI features on your data, with human approval steps"], "para": "Access rules mean each user sees only the records they are allowed to see. We review your process first, design the screens, test before launch and confirm scope, timeline and price in writing after your free audit.", "faqs": [["Can the app use AI?", "Yes. AI-powered web apps are part of our service, with human approval steps for sensitive actions."], ["Who owns the app?", "Ownership of deliverables passes to you as set out in your written proposal, after full payment."], ["Can it connect to payments?", "Yes, for example through Razorpay."]], "related": ["website-designer-ludhiana", "ecommerce-website-development-ludhiana", "crm-sales-follow-up-automation-ludhiana"]}, "gst-invoicing-payment-automation": {"kw": "Invoice and Payment Automation", "intro": "Aethelinc Systems automates billing so invoices go out on time and payments are easier to collect. Invoices, payment links, reminders and receipts run as one workflow.", "h2a": "What we set up", "list": ["Generate invoice PDFs with applicable tax fields on milestones", "Send Razorpay links via WhatsApp and email", "Trigger Day 3, 7 and 14 overdue reminders", "Deliver receipts when a payment settles", "Log weekly collection summaries automatically"], "para": "These workflows assist your operations. Final tax compliance and filings must be reviewed with your Chartered Accountant.", "faqs": [["Does this replace my accountant?", "No. It automates invoicing steps. Confirm tax filings with your CA."], ["Which payment methods work?", "Razorpay supports cards, UPI, netbanking and wallets."], ["Can it connect to Tally or Zoho?", "Where APIs exist, yes. We confirm this in the free audit."]], "related": ["crm-sales-follow-up-automation-ludhiana", "whatsapp-automation-ludhiana", "ecommerce-website-development-ludhiana"]}};
 const LEGAL_DOCS = {
   privacy: {
     title: 'Privacy Notice',
@@ -2871,18 +2956,22 @@ const LEGAL_DOCS = {
   cookies: {
     title: 'Cookie and Similar Technologies Policy',
     html: `
-      <p><strong>Effective / last reviewed:</strong> 28 December 2026</p>
-      <h4>1. What we use</h4>
-      <p>Cookies, local storage, session storage, pixels, tags and similar technologies may be used for site functionality, security, remembering your choices, campaign attribution, analytics and advertising measurement. A technology may process identifiers or personal data depending on its configuration.</p>
-      <h4>2. Current site configuration</h4>
-      <p>The site is configured to load the Google Tag Manager container and Meta Pixel only after a visitor selects “Accept optional” (or equivalent consent control). The site stores the choice in browser local storage. Campaign parameters such as UTM tags, fbclid and gclid may be stored in session storage and added to an enquiry if you submit it. This configuration must be retested whenever tags, containers or scripts are changed. A tag added inside the GTM container can run only if the container itself has been loaded, but container changes can alter this behaviour.</p>
-      <h4>3. Essential and third-party resources</h4>
-      <p>Essential hosting, security and page functionality may operate where permitted. The page may request fonts or other resources from external providers (for example Google Fonts) before a cookie choice; those providers may receive technical connection data such as IP address. External links to WhatsApp, Razorpay and other providers are governed by their own notices and settings. For stricter jurisdiction-specific consent, self-host external assets and configure the site to avoid non-essential third-party requests before consent.</p>
-      <h4>4. Your choices</h4>
-      <p>Use “Reject optional” or “Accept analytics &amp; ads” on the banner, or reopen the choice using “Cookie Preferences” in the footer. The current interface groups optional analytics and advertising measurement into one choice. Some jurisdictions or deployments may require more granular purpose- or vendor-level choices; do not target those users with optional tags until the interface and tag configuration meet the applicable requirements.</p>
-      <h4>5. Browser controls and retention</h4>
-      <p>Browser settings can block or delete cookies/storage. The consent choice remains in local storage until cleared or changed. Session attribution values are intended to expire when the browser session ends. Actual cookie names and expiry periods depend on the tags enabled in the GTM container and should be maintained in a live cookie inventory.</p>
-      <h4>6. Contact</h4>
+      <p><strong>Last reviewed:</strong> 29 December 2026. This policy describes how this website is configured. It is not a statement that the site meets the requirements of any particular law.</p>
+      <h4>1. Essential storage</h4>
+      <p>The site stores one item in your browser's local storage: your cookie choice, with the date you made it. It is used only to remember your choice and is kept until you change it, clear your browser data, or 12 months pass, after which we ask again. The site's own code does not set cookies or use session storage. Your hosting provider may process technical connection data to deliver and secure the site.</p>
+      <h4>2. Optional technologies (off until you choose)</h4>
+      <p><strong>Analytics:</strong> if you enable it, the site loads Google Tag Manager. What that container collects depends on the tags configured in it, so the cookies set can change when the container is changed.</p>
+      <p><strong>Advertising measurement:</strong> if you enable it, the site also loads the Meta Pixel and allows advertising signals to be used to evaluate marketing performance.</p>
+      <p>Neither is requested before you choose. Google Tag Manager is not loaded unless you enable Analytics or Advertising measurement. The Meta Pixel is not loaded unless you enable Advertising measurement.</p>
+      <h4>3. Other external requests</h4>
+      <p>The page requests fonts from Google Fonts when it loads, before you make a cookie choice. Google may receive technical data such as your IP address. WhatsApp, Razorpay and email links connect to those providers only when you click them. If you submit the enquiry form, your form details are sent to our form-handling provider, FormSubmit, to be emailed to us. The UPI QR code is generated inside the page and does not call an external service.</p>
+      <h4>4. Your choices and withdrawing consent</h4>
+      <p>Use Reject Optional, Cookie Preferences or Accept All on the banner. You can reopen Cookie Preferences at any time from the footer. If you switch off something you had enabled, the site stores your new choice, tells Google's consent signals that storage is denied, attempts to delete common analytics and advertising cookies set on this website's domain, and reloads the page so the optional scripts are not loaded again. Cookies set on other domains can only be removed through your browser settings.</p>
+      <h4>5. Campaign tags</h4>
+      <p>If you arrive from an advertising link, tags in the link such as UTM values, fbclid or gclid are kept in the page's memory and added to an enquiry only if you submit the form. They are not saved in cookies or browser storage and are lost when you leave or reload the page.</p>
+      <h4>6. Cookie inventory</h4>
+      <p>We do not publish a list of cookie names or lifetimes here because they depend on the tags enabled in the Google Tag Manager container and on the providers' own settings. Our review of the live site is recorded in an internal cookie report.</p>
+      <h4>7. Contact</h4>
       <p><a href="mailto:aethelincsystems@gmail.com">aethelincsystems@gmail.com</a></p>
     `
   },
@@ -2981,42 +3070,112 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-/* ══════ CONSENT BANNER LOGIC ══════ */
-const CONSENT_KEY = 'aethelinc_analytics_consent_v1';
+/* ══════ COOKIE CONSENT ══════ */
+const CONSENT_KEY = 'aethelinc_cookie_consent_v2';
+const CONSENT_MAX_AGE_MS = 365 * 24 * 60 * 60 * 1000;
 const consentBanner = document.getElementById('consentBanner');
-function openConsentBanner(){ consentBanner.classList.add('show'); }
-function applyConsentChoice(choice){
-  try { localStorage.setItem(CONSENT_KEY, choice); } catch(e){}
-  consentBanner.classList.remove('show');
-  if (window.__AETHEL_ANALYTICS_LOADED__){
-    const v = choice === 'granted' ? 'granted' : 'denied';
-    gtag('consent','update',{ad_storage:v,ad_user_data:v,ad_personalization:v,analytics_storage:v});
-    if (window.fbq) fbq('consent', choice === 'granted' ? 'grant' : 'revoke');
-  }
-  if (choice === 'granted' && typeof window.loadConsentedAnalytics === 'function'){
-    window.loadConsentedAnalytics();
-  }
+const cbPanel = document.getElementById('cbPanel');
+const cbAnalytics = document.getElementById('cbAnalytics');
+const cbAds = document.getElementById('cbAds');
+const cbPrefs = document.getElementById('cbPrefs');
+
+function readConsent(){
+  try {
+    const r = JSON.parse(localStorage.getItem(CONSENT_KEY));
+    if (r && r.v === 2 && typeof r.analytics === 'boolean' && typeof r.ads === 'boolean' && (Date.now() - Date.parse(r.ts)) < CONSENT_MAX_AGE_MS) return r;
+  } catch(e){}
+  return null;
 }
-document.getElementById('consentAcceptBtn').addEventListener('click', () => applyConsentChoice('granted'));
-document.getElementById('consentDenyBtn').addEventListener('click', () => applyConsentChoice('denied'));
+function writeConsent(analytics, ads){
+  try { localStorage.setItem(CONSENT_KEY, JSON.stringify({ v: 2, analytics: analytics, ads: ads, ts: new Date().toISOString() })); } catch(e){}
+}
+function purgeTrackingCookies(){
+  const names = document.cookie.split(';').map(c => c.split('=')[0].trim()).filter(n => /^(_ga|_gid|_gat|_gcl_|_fbp|_fbc)/.test(n));
+  const host = location.hostname.split('.');
+  const domains = [''];
+  for (let i = 0; i < host.length - 1; i++) domains.push('; domain=' + host.slice(i).join('.'));
+  names.forEach(n => domains.forEach(d => { document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d; }));
+}
+function setPanel(open){
+  cbPanel.hidden = !open;
+  cbPrefs.setAttribute('aria-expanded', String(open));
+}
+function showConsent(openPanel){
+  const c = readConsent();
+  cbAnalytics.checked = !!(c && c.analytics);
+  cbAds.checked = !!(c && c.ads);
+  setPanel(!!openPanel);
+  consentBanner.classList.add('show');
+}
+function hideConsent(){ consentBanner.classList.remove('show'); }
+function openConsentBanner(){ showConsent(true); }
+
+function applyConsent(analytics, ads){
+  const L = window.__AETHEL_LOADED__;
+  const prev = readConsent();
+  const withdrew = (prev && ((prev.analytics && !analytics) || (prev.ads && !ads))) || (L.meta && !ads) || (L.gtm && !analytics && !ads);
+  writeConsent(analytics, ads);
+  hideConsent();
+  gtag('consent', 'update', {
+    analytics_storage: analytics ? 'granted' : 'denied',
+    ad_storage: ads ? 'granted' : 'denied',
+    ad_user_data: ads ? 'granted' : 'denied',
+    ad_personalization: ads ? 'granted' : 'denied'
+  });
+  if (withdrew){
+    if (window.fbq) fbq('consent', 'revoke');
+    purgeTrackingCookies();
+    location.reload();
+    return;
+  }
+  if (analytics || ads) window.loadGoogleTagManager();
+  if (ads) window.loadMetaPixel();
+}
+document.getElementById('cbAccept').addEventListener('click', () => applyConsent(true, true));
+document.getElementById('cbReject').addEventListener('click', () => applyConsent(false, false));
+document.getElementById('cbSave').addEventListener('click', () => applyConsent(cbAnalytics.checked, cbAds.checked));
+cbPrefs.addEventListener('click', () => setPanel(cbPanel.hidden));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && readConsent() && consentBanner.classList.contains('show')) hideConsent(); });
 (function initConsent(){
-  let saved = null;
-  try { saved = localStorage.getItem(CONSENT_KEY); } catch(e){}
-  if (saved === 'granted'){ window.loadConsentedAnalytics(); }
-  else if (saved !== 'denied') { setTimeout(() => consentBanner.classList.add('show'), 350); }
+  try { localStorage.removeItem('aethelinc_analytics_consent_v1'); } catch(e){}
+  const c = readConsent();
+  if (c){
+    gtag('consent', 'update', {
+      analytics_storage: c.analytics ? 'granted' : 'denied',
+      ad_storage: c.ads ? 'granted' : 'denied',
+      ad_user_data: c.ads ? 'granted' : 'denied',
+      ad_personalization: c.ads ? 'granted' : 'denied'
+    });
+    if (c.analytics || c.ads) window.loadGoogleTagManager();
+    if (c.ads) window.loadMetaPixel();
+  } else {
+    showConsent(false);
+  }
 })();
 
-/* ══════ UTM / CLICK-ID CAPTURE (sessionStorage) ══════ */
+
+/* Popular services: use the real page when it exists, otherwise open the in-site version */
+(function(){
+  document.querySelectorAll('.wwd-links a').forEach(a => {
+    const slug = (a.getAttribute('href') || '').replace(/^\//, '').replace(/\.html$/, '');
+    a.addEventListener('click', e => {
+      if (a.dataset.missing === '1'){ e.preventDefault(); location.hash = 'page-' + slug; }
+    });
+    if (/^https?:/.test(location.protocol)){
+      fetch(a.getAttribute('href'), { method: 'HEAD' }).then(r => {
+        if (!r.ok){ a.dataset.missing = '1'; a.setAttribute('href', '#page-' + slug); }
+      }).catch(() => {});
+    }
+  });
+})();
+
+/* ══════ CAMPAIGN TAGS (kept in memory only, never written to browser storage) ══════ */
 const ATTR_KEYS = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'];
 (function captureAttribution(){
   const params = new URLSearchParams(window.location.search);
   ATTR_KEYS.forEach(k => {
-    const val = params.get(k);
-    if (val){ try { sessionStorage.setItem('aethel_' + k, val); } catch(e){} }
-    let stored = '';
-    try { stored = sessionStorage.getItem('aethel_' + k) || ''; } catch(e){}
     const el = document.getElementById(k);
-    if (el) el.value = stored;
+    if (el) el.value = params.get(k) || '';
   });
 })();
 
@@ -3088,23 +3247,6 @@ document.getElementById('auditForm').addEventListener('submit', async (e) => {
 
   statusEl.className = 'form-status show ok';
   statusEl.innerHTML = `One more step: your request is not sent yet. Send it via <a href="https://wa.me/919115112824?text=${waSummary}" target="_blank" rel="noopener noreferrer" style="color:#2FE871;font-weight:500;text-decoration:underline;">WhatsApp &#8594;</a> or <a href="mailto:aethelincsystems@gmail.com?subject=Free%20Growth%20%26%20AI%20Audit&body=${mailSummary}" style="color:#2dd4ee;font-weight:500;text-decoration:underline;">Email &#8594;</a>.`;
-});
-
-/* ══════ UPI QR CODE (COMPACT 86px) ══════ */
-window.addEventListener('DOMContentLoaded', () => {
-  const qrEl = document.getElementById('upiQr');
-  try {
-    if (window.QRCode){
-      new QRCode(qrEl, {
-        text: 'upi://pay?pa=aethelincsystems@uboi&pn=Aethelinc%20Systems&cu=INR',
-        width: 86, height: 86, colorDark: '#0a0a12', colorLight: '#ffffff'
-      });
-    } else {
-      throw new Error('QR library missing');
-    }
-  } catch (err) {
-    qrEl.innerHTML = '<div style="width:86px;height:86px;display:flex;align-items:center;justify-content:center;color:#333;font-size:10px;text-align:center;padding:6px;">QR unavailable &mdash; copy UPI ID</div>';
-  }
 });
 
 function copyUpi(btn){
@@ -3276,6 +3418,16 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
   function renderDetail(h){
     let m;
+    if ((m = h.match(/^page-(.+)$/)) && SVC_PAGES[m[1]]){
+      const pg = SVC_PAGES[m[1]];
+      detail.innerHTML = '<div class="d-crumb"><a href="#hero">Home</a> / ' + pg.kw + '</div><div class="d-card"><h2>' + pg.kw + '</h2><p class="modal-subtitle">' + pg.intro + '</p>' +
+        sec(pg.h2a, '<ul class="split-bullets">' + li(pg.list) + '</ul>') +
+        '<p class="modal-subtitle">' + pg.para + '</p>' +
+        sec('Questions', pg.faqs.map(f => '<p class="modal-subtitle"><strong>' + f[0] + '</strong><br>' + f[1] + '</p>').join('')) +
+        sec('Related services', '<div class="d-rel">' + pg.related.map(r => '<a href="#page-' + r + '">' + SVC_PAGES[r].kw + '</a>').join('') + '</div>') +
+        cta(pg.kw) + '</div>';
+      return true;
+    }
     if (legal[h]){
       detail.innerHTML = '<div class="d-crumb"><a href="#hero">Home</a> / Legal</div><div class="d-card"><h2>' + LEGAL_DOCS[h].title + '</h2><div class="legal-body">' + LEGAL_DOCS[h].html + '</div></div>';
       return true;
