@@ -1,13 +1,15 @@
 {
-  "headers": [
+  "redirects": [
     {
-      "source": "/sitemap.xml",
-      "headers": [
+      "source": "/:path*",
+      "has": [
         {
-          "key": "Content-Type",
-          "value": "application/xml"
+          "type": "host",
+          "value": "aethelinc-systems.vercel.app"
         }
-      ]
+      ],
+      "destination": "https://aethelincsystems.vercel.app/:path*",
+      "permanent": true
     }
   ]
 }

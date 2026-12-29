@@ -1,4 +1,10 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aethelinc-systems.vercel.app/sitemap.xml
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://aethelincsystems.vercel.app/sitemap.xml
